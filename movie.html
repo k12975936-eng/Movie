@@ -1,0 +1,1658 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>Filme und Serien Entscheidung</title>
+
+<style>
+
+h1 {
+font-size: 34px;
+color: #8A5634;
+}
+
+h2{
+font-size: 28px;
+color: #8A5634;
+}
+
+h3{
+font-size: 25px;
+color: #8A5634;
+}
+
+body {
+font-size: 20px;
+text-align: center;
+background-color: #8EAE84;
+}
+
+button {
+background-color: #D6D39F;
+color: #8A5634;
+border: 1px solid #A27B47;
+padding: 18px 25px;
+margin: 8px;
+border-radius: 12px;
+font-size: 18px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Willkommen!</h1>
+<h2>🎬Was möchtest du schauen?🎬</h2>
+<button onclick="film()">Film</button>
+<button onclick="serie()">Serie</button>
+<button onclick="back()">⏪️</button>
+
+<script>
+
+let history = []; 
+function showPage(html){
+history.push(html);
+document.body.innerHTML=html;
+}
+
+function filmSeite(titel, vollerTitel, jahr, laufzeit, fsk, genre, beschreibung, musik, regie, hauptrollen, weg, dvd){
+    showPage(`
+    
+    <h1>${titel}</h1>
+
+    <h4>${vollerTitel}</h4>
+
+    <p>${jahr} • ${laufzeit} • FSK ${fsk}</p>
+
+    <h3>Genre</h3>
+    <p>${genre}</p>
+
+    <h3>Beschreibung</h3>
+    <p>${beschreibung}</p>
+
+    <h3>Musik</h3>
+    <p>${musik}</p>
+
+    <h3>Regie</h3>
+    <p>${regie}</p>
+
+    <h3>Hauptrollen</h3>
+    <p>${hauptrollen}</p>
+
+    <h3>Dein Weg zum Film</h3>
+    <p>${weg}</p>
+
+    <h3>DVD</h3>
+    <p>${dvd}</p>
+
+    <br>
+
+    <button onclick="back()">⏪️</button>
+    `)
+}
+
+function film(){
+showPage(`
+<h3>Du hast Film gewählt!</h3>
+<h2>Welche Art von Film?</h2>
+<button onclick="action()">💥Action💥</button>
+<button onclick="comedy()">😂Comedy😂</button>
+<button onclick="romantisch()">💕Romantisch💕</button>
+<button onclick="drama()">😭Drama😭</button>
+<button onclick="familienfilm()">🏠Familienfilm🏠</button>
+<button onclick="scifi()">🪐Sci-Fi🪐</button>
+<button onclick="fantasy()">🐉Fantasy🐉</button>
+<button onclick="horror()">🔪Horror🔪</button>
+<button onclick="Dokumentation()">🎥Dokumentation🎥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function serie(){
+showPage(`
+<h3>Du hast Serie gewählt!</h3>
+<h2>Welche Art von Serie?</h2>
+<button onclick="actionserie()">💥Action Serie💥</button>
+<button onclick="comedyserie()">😂Comedy Serie😂</button>
+<button onclick="romantischeserie()">💕Romantische Serie💕</button>
+<button onclick="dramaserie()">😭Drama Serie😭</button>
+<button onclick="familienserie()">🏠Familienserie🏠</button>
+<button onclick="scifiserie()">🪐Sci-Fi Serie🪐</button>
+<button onclick="horrorserie()">🔪Horror Serie🔪</button>
+<button onclick="Dokumentationserie()">🎥Dokumentation🎥</button>
+<button onclick="crimeserie()">🔎Crime Serie🔎</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action(){
+showPage(`
+<h3>💥Du hast Action gewählt!💥</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_schnell()">⚡️kampfreiche Action⚡️</button>
+<button onclick="action_story()">📖Action mit Story📖</button>
+<button onclick="action_mischung()">🔀Eine Mischung🔀</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_mischung(){
+showPage(`
+<h3>🔀Du hast eine Mischung gewählt🔀</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_mehrstory()">📖mehr Story als Action📖</button>
+<button onclick="action_mehraction()">💥mehr Action als Story💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_mehrstory(){
+showPage(`
+<h3>📖Du hast mehr Story gewählt📖</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_superheld()">🦸Ein Superhelden Film🦸</button>
+<button onclick="action_abenteuer()">🏺Ein Abenteuer Film🏺</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_abenteuer(){
+    filmSeite(
+        "Indiana Jones",
+        "Jäger des verlorenen Schatzes",
+        "1981",
+        "1h 55min",
+        "12",
+        "🏺 Abenteuer • 💥 Action • 🕵️ Mystery",
+        "Indiana Jones erhält Besuch von zwei Vertretern des amerikanischen Geheimdienstes, die mit einem geheimen wie unglaublichen Auftrag an ihn herantreten: Dr. Jones soll für die Regierung die sagenhafte und verschollene Bundeslade so schnell wie möglich sicherstellen, da auch die Nationalsozialisten an ihr Interesse bekunden. Man sagt, dass die Armee, welche die Lade vor sich hertrage, unbesiegbar sei.",
+        "John Williams",
+        "Steven Spielberg",
+        "Harrison Ford • Karen Allen • Paul Freeman • Alfred Molina",
+        "Film → Action → Action mit Story → mehr Story → Abenteuer",
+        "❓ Noch nicht eingetragen"
+)
+}
+
+function action_superheld(){
+showPage(`
+<h3>🦸Du hast Superhelden Film gewählt🦸</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_grup()">🦸Eine Superheldengruppe🦸</button>
+<button onclick="action_solo()">🦸Ein einzelner Superheld🦸</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_grup(){
+filmSeite(
+        "Marvel’s The Avengers",
+        "",
+        "2012",
+        "2h 23min",
+        "12",
+        "🏺 Abenteuer • 💥 Action • 🦸‍♂️ Superhelden",
+        "Loki, der Halbbruder des Donnergottes Thor, will die Erde unterjochen. Um der Menschheit diese Zukunft zu ersparen, ruft Nick Fury, Chef der geheimen Regierungsbehörde und Friedensorganisation S.H.I.E.L.D., die größten Helden der Welt zusammen. Captain America wird aus seinem jahrzehntelangen Schlaf geweckt und schließlich greift Fury zudem auf die Dienste des egozentrischen Tony Stark, aka Iron Man, zurück. Auch der Wissenschaftler Dr. Bruce Banner wird ins Team gelockt.",
+        "Alan Silvestri",
+        "Joss Whedon",
+        "Robert Downey Jr. • Chris Hemsworth • Chris Evans • Mark Ruffalo • Scarlett Johansson • Jeremy Renner • Tom Hiddleston",
+        "Film → Action → Action mit Story → mehr Story → Superhelden → eine Gruppe",
+        "Ja✅"
+)
+}
+
+function action_solo(){
+filmSeite(
+        "Spider-Man",
+        "Spider-Man: Homecoming",
+        "2017",
+        "2h 13min",
+        "12",
+        "😂 Komödie • 💥 Action • 🦸‍♂️ Superhelden",
+        "Der Teenager Peter Parker alias Spider-Man kehrt nach New York City zurück, um bei seiner Tante zu wohnen. Sein Mentor Tony Stark nimmt ihn unter seine Fittiche, um ihm dabei zu helfen, mit seiner neuen Identität klarzukommen. Peter muss einem geregelten Alltag nachgehen, lässt sich aber allzu leicht durch den Gedanken an seine Fähigkeiten ablenken. Als Bösewicht Vulture für Unruhe in der Stadt sorgt, zwingt das Peter zum Handeln.",
+        "Michael Giacchino",
+        "Joss Whedon",
+        "Tom Holland • Zendaya • Jacob Batalon",
+        "Film → Action → Action mit Story → mehr Story → Superhelden → einzelner Superheld",
+        "Nein❌"
+)
+}
+
+function action_mehraction(){
+showPage(`
+<h3>💥Du hast mehr Action gewählt💥</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_spy()">🕶️Spion Film🕶️</button>
+<button onclick="action_sport()">🏎️Sport Film🏎️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_sport(){
+filmSeite(
+        "F1 - The Movie",
+        "",
+        "2025",
+        "2h 36min",
+        "12",
+        "🥳 Abenteuer • 💥 Action • 🏎️ Sportfilm",
+        "In den 1990er-Jahren war Sonny Hayes der vielversprechendste Fahrer der Formel 1, bis ein Unfall auf der Rennstrecke fast seine Karriere beendete. Dreißig Jahre später überredet der Besitzer eines angeschlagenen Formel-1-Teams den von Brad Pitt gespielten Sonny zur Rückkehr. Bald fährt Sonny an der Seite eines jungen Rennfahrers des Teams und muss lernen, dass er seinen Weg zum Erfolg nicht allein gehen kann.",
+        "Hans Zimmer",
+        "Joseph Kosinski",
+        "Brad Pitt • Damson Idris • Kerry Condon",
+        "Film → Action → Action mit Story → mehr Action → Sportfilm",
+        "Ja✅"
+)
+}
+
+function action_spy(){
+showPage(`
+<h3>🕶️Du hast Spion Film gewählt🕶️</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_kampf()">⚔️Fokus auf Kämpfe⚔️</button>
+<button onclick="action_classic()">🕶️Klassischer Spy Film🕶️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_kampf(){
+filmSeite(
+        "Mission: Impossible",
+        "",
+        "1996",
+        "1h 50min",
+        "12",
+        "🕵️ Agentenfilm • 💥 Action • 😭 Drama",
+        "Die Agenten Jim Phelps und Ethan Hunt erhalten den Auftrag, einen Verräter aus den eigenen Reihen der CIA zu überführen. Sie müssen verhindern, dass er eine Liste mit allen Namen der aktiven US-Spione aus Prag stiehlt. Die Mission gerät außer Kontrolle und alle Agenten außer Ethan kommen ums Leben. Weil Ethan daraufhin selbst unter Verdacht gerät, ein Maulwurf zu sein, muss er den wahren Verräter auf eigene Faust finden. Eine Hetzjagd beginnt.",
+        "Danny Elfman",
+        "Brian De Palma",
+        "Tom Cruise • Ving Rhames • Emmanuelle Béart",
+        "Film → Action → Action mit Story → mehr Action → Sportfilm",
+        "Noch nicht sicher"
+)
+}
+
+function action_classic(){
+showPage(`
+<h3>🕶️Du hast Klassischer Spy Film gewählt🕶️</h3>
+<h2>Der Film für dich ist James Bond! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_kaempfe(){
+showPage(`
+<h3>⚔️Du hast Filme mit Kämpfen gewählt⚔️</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_1v1()">🔫1v1 Kämpfe🔫</button>
+<button onclick="action_bigfight()">💣Große Kämpfe💣</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_1v1(){
+showPage(`
+<h3>🔫Du hast 1v1 Kämpfe gewählt🔫</h3>
+<h2>Der Film für dich ist John Wick! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_bigfight(){
+showPage(`
+<h3>💣Du hast große Kämpfe gewählt💣</h3>
+<h2>Der Film für dich ist Transformers! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_survival(){
+showPage(`
+<h3>🦖Du hast Survival Filme gewählt🦖</h3>
+<h2>Der Film für dich ist Jurassic Park! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_schnell(){
+showPage(`
+<h3>⚡️Du hast kampfreiche Action gewählt⚡️</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_kaempfe()">⚔️Kämpfe⚔️</button>
+<button onclick="action_survival()">🦖Survival🦖</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_story(){
+showPage(`
+<h3>📖Du hast Action mit Story gewählt📖</h3>
+<button onclick="action_charakter()">🎭Fokus auf Charaktere🎭</button>
+<button onclick="action_mind()">🧠taktische Filme🧠</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_charakter(){
+showPage(`
+<h3>🎭Du hast Fokus auf Charaktere gewählt🎭</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_reise()">⚔️Persönliche Entwicklung⚔️</button>
+<button onclick="action_mystery()">🧠Mystery🧠</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_reise(){
+showPage(`
+<h3>⚔️Du hast Persönliche Entwicklung gewählt⚔️</h3>
+<h2>Der Film für dich ist gladiator! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_mystery(){
+showPage(`
+<h3>🧠Du hast Mystery gewählt🧠</h3>
+<h2>Der Film für dich ist sherlock holmes! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_mind(){
+showPage(`
+<h3>🧠Du hast taktische Filme gewählt🧠</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_philosophie()">🔮Film mit Philosophie🔮</button>
+<button onclick="action_crime()">🔪Crime🔪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_crime(){
+showPage(`
+<h3>🔪Du hast Crime gewählt🔪</h3>
+<h2>Der Film für dich ist sicario! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_philosophie(){
+showPage(`
+<h3>🔮Du hast Filme mit Philosophie gewählt🔮</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="action_mind_scifi()">🪐Sci-Fi🪐</button>
+<button onclick="action_mind_crime()">🔪Crime🔪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_mind_crime(){
+showPage(`
+<h3>🔪Du hast Crime gewählt🔪</h3>
+<h2>Der Film für dich ist the dark knight! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_mind_scifi(){
+showPage(`
+<h3>🪐Du hast Sci-Fi gewählt🪐</h3>
+<h2>Der Film für dich ist the Matrix!</h2>
+<button onclick="back()">⏪️</button>
+<div style="text-align:center">
+<img src="https://i.postimg.cc/YC8gGQ2W/IMG-2653.png">
+</div>
+`)
+}
+
+function comedy(){
+showPage(`
+<h3>😂Du hast Comedy gewählt!😂</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="comedy_chaos()">💥Comedy mit Chaos💥</button>
+<button onclick="comedy_story()">📖Comedy mit Story📖</button>
+<button onclick="comedy_mischung()">🔀Eine Mischung🔀</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_chaos(){
+showPage(`
+<h3>💥Du hast Comedy mit Chaos gewählt💥</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="comedy_chaos_action()">⚔️mehr Action⚔️</button>
+<button onclick="comedy_chaos_chaos()">💥mehr Chaos💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_chaos_action(){
+showPage(`
+<h3>⚔️Du hast mehr Action gewählt⚔️</h3>
+<h2>Der Film für dich ist das gibt ärger! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_chaos_chaos(){
+showPage(`
+<h3>💥Du hast mehr Chaos gewählt💥</h3>
+<h2>Der Film für dich ist Hangover! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+
+function comedy_story(){
+showPage(`
+<h3>📖Du hast Comedy mit Story gewählt📖</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="comedy_drama()">😭Drama😭</button>
+<button onclick="comedy_fam()">🏠Familienfilm🏠</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_fam(){
+showPage(`
+<h3>🏠Du hast Familienfilm gewählt🏠</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="comedy_happy()">😆Happy😆</button>
+<button onclick="comedy_sad()">😭Sad😭</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_happy(){
+showPage(`
+<h3>😆Du hast Happy gewählt😆</h3>
+<h2>Der Film für dich ist the the parent trap! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_sad(){
+showPage(`
+<h3>😭Du hast Sad gewählt😭</h3>
+<h2>Der Film für dich ist barbie! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_drama(){
+showPage(`
+<h3>😭Du hast Drama gewählt😭</h3>
+<h2>Der Film für dich ist the devil wears prada! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_mischung(){
+showPage(`
+<h3>🔀Du hast eine Mischung gewählt🔀</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="comedy_mehrstory()">📖mehr Story als Action📖</button>
+<button onclick="comedy_mehraction()">💥mehr Action als Story💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_mehrstory(){
+showPage(`
+<h3>📖Du hast mehr Story gewählt📖</h3>
+<h2>Der Film für dich ist the grand budapest hotel! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedy_mehraction(){
+showPage(`
+<h3>💥Du hast mehr Action gewählt💥</h3>
+<h2>Der Film für dich ist Ghostbusters! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+
+function romantisch(){
+showPage(`
+<h3>💕Du hast Romantisch gewählt💕!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="romance_tragisch()">😭traurigen Film😭</button>
+<button onclick="romance_süß()">💗süßen Film💗</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romance_tragisch(){
+showPage(`
+<h3>😭Du hast traurigen Film gewählt😭!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="romance_epic()">💔epischer Film💔</button>
+<button onclick="romance_real()">🌅realistischer Film🌅</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romance_epic(){
+showPage(`
+<h3>💔Du hast einen epischen Film gewählt💔</h3>
+<h2>Der Film für dich ist Titanic! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romance_real(){
+showPage(`
+<h3>🌅Du hast einen realistischen Film gewählt🌅</h3>
+<h2>Der Film für dich ist before the sunset! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romance_süß(){
+showPage(`
+<h3>💗Du hast süßen Film gewählt💗!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="romance_teen()">💖Teenager Romance💖</button>
+<button onclick="romance_music()">🎧Musical🎧</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romance_teen(){
+showPage(`
+<h3>💖Du hast Teenager Romance gewählt💖</h3>
+<h2>Der Film für dich ist To all the boys i've loved before! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romance_music(){
+showPage(`
+<h3>🎧Du hast Musical gewählt🎧</h3>
+<h2>Der Film für dich ist lalaland! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function drama(){
+showPage(`
+<h3>😭Du hast Drama gewählt😭!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="drama_thriller()">🖤Thriller🖤</button>
+<button onclick="drama_romance()">💕romantisch💕</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function drama_thriller(){
+showPage(`
+<h3>🖤Du hast Thriller gewählt🖤</h3>
+<h2>Der Film für dich ist September 5! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function drama_romance (){
+showPage(`
+<h3>💕Du hast romantisch gewählt💕</h3>
+<h2>Der Film für dich ist the drama! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function familienfilm(){
+showPage(`
+<h3>🏠Du hast Familienfilm gewählt🏠!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fam_pixar()">🦋Pixar🦋</button>
+<button onclick="fam_dreamworks()">🐼Dreamworks🐼</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_pixar(){
+showPage(`
+<h3>🦋Du hast Pixar gewählt🦋!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fam_cars()">🏎️Autos🏎️</button>
+<button onclick="fam_fantasie()">🐉Fantasie🐉</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_cars (){
+showPage(`
+<h3>🏎️Du hast Autos gewählt🏎️</h3>
+<h2>Der Film für dich ist cars! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_fantasie(){
+showPage(`
+<h3>🐉Du hast Fantasie gewählt🐉</h3>
+<h2>Der Film für dich ist Monster AG! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_dreamworks(){
+showPage(`
+<h3>🐼Du hast Dreamworks gewählt🐼!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fam_comedey()">😂Komödie😂</button>
+<button onclick="fam_abenteuer()">🐉Abenteuer🐉</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_comedey (){
+showPage(`
+<h3>😂Du hast Komödie gewählt😂</h3>
+<h2>Der Film für dich ist Kung Fu Panda! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_abenteuer(){
+showPage(`
+<h3>🐉Du hast Abenteuer gewählt🐉</h3>
+<h2>Der Film für dich ist Httyd! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi(){
+showPage(`
+<h3>🪐Du hast Sci-Fi gewählt🪐!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_world()">🪐neue Welten🪐</button>
+<button onclick="scifi_philosopie()">🔮Philosophie🔮</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_world(){
+showPage(`
+<h3>🪐Du hast neue Welten gewählt🪐!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_epic()">🌌epische Welten🌌</button>
+<button onclick="scifi_ruhig()">✨ruhige Atmosphäre✨</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_epic(){
+showPage(`
+<h3>🌌Du hast epische Welten gewählt🌌!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_politik()">🗣️Politik🗣️</button>
+<button onclick="scifi_abenteuer()">🏺Abenteuer🏺</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_abenteuer(){
+showPage(`
+<h3>🏺Du hast Abenteuer gewählt🏺!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_story()">📖Story📖</button>
+<button onclick="scifi_visuals()">🌅Visuals🌅</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_story(){
+showPage(`
+<h3>📖Du hast Story gewählt📖</h3>
+<h2>Der Film für dich ist Star Wars! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_visuals(){
+showPage(`
+<h3>🌅Du hast Visuals gewählt🌅</h3>
+<h2>Der Film für dich ist Avatar! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_politik(){
+showPage(`
+<h3>🗣️Du hast Politik gewählt🗣️</h3>
+<h2>Der Film für dich ist Dune! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+	
+function scifi_ruhig(){
+showPage(`
+<h3>✨Du hast ruhige Atmosphäre gewählt✨!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_warm()">❤️‍🩹Nostalgie❤️‍🩹</button>
+<button onclick="scifi_action()">💥Action💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_warm(){
+showPage(`
+<h3>❤️‍🩹Du hast Nostalgie gewählt❤️‍🩹</h3>
+<h2>Der Film für dich ist ET! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_action(){
+showPage(`
+<h3>💥Du hast Action gewählt💥</h3>
+<h2>Der Film für dich ist Oblivion! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_philosopie(){
+showPage(`
+<h3>🔮Du hast Philosophie gewählt🔮!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_science()">🧪Wissenschaft🧪</button>
+<button onclick="scifi_time()">⏳Zeit|Realität⏳</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_science(){
+showPage(`
+<h3>🧪Du hast Wissenschaft gewählt🧪!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_philosophie2()">🔮philosophisch🔮</button>
+<button onclick="scifi_emotion()">😭emotional😭</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_emotion(){
+showPage(`
+<h3>😭Du hast emotional gewählt😭!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_Emotionen()">💔traurigen Film💔</button>
+<button onclick="scifi_Science2()">🧪Wissenschaft🧪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_Emotionen(){
+showPage(`
+<h3>💔Du hast traurigen Film gewählt💔</h3>
+<h2>Der Film für dich ist  Interstaller! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_Science2(){
+showPage(`
+<h3>🧪Du hast Wissenschaft gewählt🧪</h3>
+<h2>Der Film für dich ist Project Hail Mary! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_philosophie2(){
+showPage(`
+<h3>🔮Du hast philosophisch gewählt🔮</h3>
+<h2>Der Film für dich ist Oblivion! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_time(){
+showPage(`
+<h3>⏳Du hast Zeit|Realität gewählt⏳!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="scifi_mind()">🧠taktischen Film🧠</button>
+<button onclick="scifi_chaos()">💥Chaos💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_mind(){
+showPage(`
+<h3>🧠Du hast taktischen Film gewählt🧠</h3>
+<h2>Der Film für dich ist Inception! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_chaos(){
+showPage(`
+<h3>💥Du hast Chaos gewählt💥</h3>
+<h2>Der Film für dich ist Back to the future! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasy(){
+showPage(`
+<h3>🐉Du hast Fantasy gewählt🐉!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fantasie_Abenteuer()">🏺Abenteuer🏺</button>
+<button onclick="fantasie_Welten()">🌅neue Welten🌅</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_Abenteuer(){
+showPage(`
+<h3>🏺Du hast Abenteuer gewählt🏺!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fantasie_Action()">💥Action💥</button>
+<button onclick="fantasie_Vibes()">✨Atmosphäre✨</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_Action(){
+showPage(`
+<h3>💥Du hast Action gewählt💥</h3>
+<h2>Der Film für dich ist fluch der karibik! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_Vibes(){
+showPage(`
+<h3>✨Du hast Atmosphäre gewählt✨</h3>
+<h2>Der Film für dich ist flow! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_Welten(){
+showPage(`
+<h3>🌅Du hast neue Welten gewählt🌅!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fantasie_leicht()">😆leichten Film😆</button>
+<button onclick="fantasie_ernst()">🤔ernsten Film🤔</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_ernst(){
+showPage(`
+<h3>🤔Du hast ernsten Film gewählt🤔!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="fantasie_epic2()">🔮epische Welten🔮</button>
+<button onclick="fantasie_magic()">✨Magie✨</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_epic2(){
+showPage(`
+<h3>🔮Du hast epische Welten gewählt🔮</h3>
+<h2>Der Film für dich ist Herr der ringe! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_magic(){
+showPage(`
+<h3>✨Du hast Magie gewählt✨</h3>
+<h2>Der Film für dich ist harry potter! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fantasie_leicht(){
+showPage(`
+<h3>😆Du hast leichten Film gewählt😆</h3>
+<h2>Der Film für dich ist the hobbit! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror(){
+showPage(`
+<h3>🔪Du hast Horror gewählt🔪!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="horror_monster()">👽Monster👽</button>
+<button onclick="horror_killer()">🔪Serienmörder🔪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_monster(){
+showPage(`
+<h3>👽Du hast Monster gewählt👽</h3>
+<h2>Der Film für dich ist The Thing(1982)! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_killer(){
+showPage(`
+<h3>🔪Du hast Serienmörder gewählt🔪!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="horror_funny()">😂etwas Humor😂</button>
+<button onclick="horror_ernst()">😱ernster Horror😱</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_funny(){
+showPage(`
+<h3>😂Du hast etwas Humor gewählt😂</h3>
+<h2>Der Film für dich ist Scream! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_ernst(){
+showPage(`
+<h3>😱Du hast ernster Horror gewählt😱</h3>
+<h2>Der Film für dich ist Saw! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function Dokumentation(){
+showPage(`
+<h3>🎥Du hast Dokumentation gewählt🎥!</h3>
+<h2>Was willst du lieber?</h2>
+<button onclick="doc_chess()">♟️Schach♟️</button>
+<button onclick="doc_f1()">🏎️Formel 1🏎️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function doc_chess(){
+showPage(`
+<h3>♟️Du hast Schach gewählt♟️</h3>
+<h2>Der Film für dich ist Queen of Chess! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function doc_f1(){
+showPage(`
+<h3>🏎️Du hast Formel 1 gewählt🏎️</h3>
+<h2>Der Film für dich ist The Seat! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function actionserie(){
+showPage(`
+<h3>💥Du hast Action Serie gewählt!💥</h3>
+<button	 onclick="actions_story()">📖Story📖</button>
+<button onclick="action_action()">💥Kämpfe💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function actions_story(){
+showPage(`
+<h3>📖Du hast Story gewählt!📖</h3>
+<button onclick="action_welten()">🌅neue Welten🌅</button>
+<button onclick="action_time()">⏳Zeitreisen⏳</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_welten(){
+showPage(`
+<h3>🌅Du hast neue Welten gewählt🌅</h3>
+<h2>Die Serie für dich ist Arcane! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_time(){
+showPage(`
+<h3>⏳Du hast Zeitreisen gewählt⏳</h3>
+<h2>Die Serie für dich ist Loki! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_action(){
+showPage(`
+<h3>💥Du hast Kämpfe gewählt!💥</h3>
+<button onclick="action_düster()">🖤Düster🖤</button>
+<button onclick="action_thriller()">🔪Thriller🔪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_düster(){
+showPage(`
+<h3>🖤Du hast düster gewählt🖤</h3>
+<h2>Die Serie für dich ist dare devil! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function action_thriller(){
+showPage(`
+<h3>🔪Du hast Thriller gewählt🔪</h3>
+<h2>Die Serie für dich ist 24! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedyserie(){
+showPage(`
+<h3>😂Du hast Comedy Serie gewählt😂!</h3>
+<button onclick="comedys_alltag()">🎧Alltag🎧</button>
+<button onclick="comedys_action()">💥Action💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedys_alltag(){
+showPage(`
+<h3>🎧Du hast Alltag gewählt🎧!</h3>
+<button onclick="comedys_Familie()">🧑‍🧑‍🧒‍🧒Familie🧑‍🧑‍🧒‍🧒</button>
+<button onclick="comedys_Arbeit()">💼Arbeit💼</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedys_action(){
+showPage(`
+<h3>💥Du hast Action gewählt💥</h3>
+<h2>Die Serie für dich ist B99! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedys_Familie(){
+showPage(`
+<h3>🧑‍🧑‍🧒‍🧒Du hast Familie gewählt🧑‍🧑‍🧒‍🧒</h3>
+<h2>Die Serie für dich ist Modern Family! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function comedys_Arbeit(){
+showPage(`
+<h3>💼Du hast Arbeit gewählt💼</h3>
+<h2>Die Serie für dich ist the office! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function romantischeserie(){
+showPage(`
+<h3>💕Du hast Romantische Serie gewählt💕!</h3>
+<button onclick="rom_cute()">💗cute💗</button>
+<button onclick="rom_drama()">😭drama😭</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function rom_cute(){
+showPage(`
+<h3>💗Du hast cute gewählt💗!</h3>
+<button onclick="rom_fantasy()">🧝‍♂️fantasy🧝‍♂️</button>
+<button onclick="rom_history()">🏛️historisch🏛️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function rom_fantasy(){
+showPage(`
+<h3>🧝‍♂️Du hast fantasy gewählt🧝‍♂️</h3>
+<h2>Die Serie für dich ist my demon! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function rom_history(){
+showPage(`
+<h3>🏛️Du hast historisch gewählt🏛️</h3>
+<h2>Die Serie für dich ist bridgerton! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function rom_drama(){
+showPage(`
+<h3>😭Du hast drama gewählt😭!</h3>
+<button onclick="rom_teen()">🎧Teenager🎧</button>
+<button onclick="rom_medi()">🩺medizin🩺</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function rom_teen(){
+showPage(`
+<h3>🎧Du hast Teenager gewählt🎧</h3>
+<h2>Die Serie für dich ist xo kitty! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function rom_medi(){
+showPage(`
+<h3>🩺Du hast medizin gewählt🩺</h3>
+<h2>Die Serie für dich ist in aller freudschaft! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_action2(){
+showPage(`
+<h3>💥Du hast action gewählt💥!</h3>
+<button onclick="scifi_war()">💥Krieg💥</button>
+<button onclick="scifi_spy1()">🕵️‍♀️Spione🕵️‍♀️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_war(){
+showPage(`
+<h3>💥Du hast Krieg gewählt💥</h3>
+<h2>Die Serie für dich ist clone wars! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_spy1(){
+showPage(`
+<h3>🕵️‍♀️Du hast Spione gewählt🕵️‍♀️</h3>
+<h2>Die Serie für dich ist andor! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function dramaserie(){
+showPage(`
+<h3>😭Du hast Drama Serie gewählt😭!</h3>
+<button onclick="draama_plot()">📖Plot📖</button>
+<button onclick="draama_action()">💥Action💥</button>
+<button onclick="draama_sci_fi()">🪐Sci-Fi🪐</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_plot(){
+showPage(`
+<h3>📖Du hast Plot gewählt📖!</h3>
+<button onclick="draama_dark()">🖤Düster🖤</button>
+<button onclick="draama_personen()">🙋Fokus auf Personen🙋</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_dark(){
+showPage(`
+<h3>🖤Du hast Düster gewählt🖤!</h3>
+<button onclick="draama_pys1()">🔮psychologisch🔮</button>
+<button onclick="draama_emotional1()">😭emotional😭</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_pys1(){
+showPage(`
+<h3>🔮Du hast psychologisch gewählt🔮</h3>
+<h2>Die Serie für dich ist Breaking bad! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_emotional1(){
+showPage(`
+<h3>😭Du hast emotional gewählt😭</h3>
+<h2>Die Serie für dich ist The bear! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_personen(){
+showPage(`
+<h3>🙋Du hast Fokus auf Personen gewählt🙋!</h3>
+<button onclick="draama_relationship()">💗Beziehungen💗</button>
+<button onclick="draama_talent()">🎯Genies🎯</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_relationship(){
+showPage(`
+<h3>💗Du hast Beziehungen gewählt💗</h3>
+<h2>Die Serie für dich ist Greys anatomy! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_talent(){
+showPage(`
+<h3>🎯Du hast Genies gewählt🎯!</h3>
+<button onclick="draama_chess()">♟️Schach♟️</button>
+<button onclick="draama_karriere()">💼Karriere💼</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_chess(){
+showPage(`
+<h3>♟️Du hast Schach gewählt♟️</h3>
+<h2>Die Serie für dich ist Queens gambit! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_karriere(){
+showPage(`
+<h3>💼Du hast Karriere gewählt💼</h3>
+<h2>Die Serie für dich ist suits! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+ 
+function draama_action(){
+showPage(`
+<h3>💥Du hast Action Serie gewählt💥!</h3>
+<button onclick="draama_brutal()">🔪Brutal🔪</button>
+<button onclick="draama_konflikt()">💥Konflikte💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_brutal(){
+showPage(`
+<h3>🖤Du hast Düster gewählt🖤!</h3>
+<button onclick="draama_pys2()">🔮psychologisch🔮</button>
+<button onclick="draama_horror1()">🔪Horror🔪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_pys2(){
+showPage(`
+<h3>🔮Du hast psychologisch gewählt🔮</h3>
+<h2>Die Serie für dich ist Squid game! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_horror1(){
+showPage(`
+<h3>🔪Du hast Horror gewählt🔪</h3>
+<h2>Die Serie für dich ist the last of us! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_konflikt(){
+showPage(`
+<h3>💥Du hast Konflikte gewählt💥!</h3>
+<button onclick="draama_thriller()">🔪Thriller🔪</button>
+<button onclick="draama_fantasy()">🧝‍♂️Fantasy🧝‍♂️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_thriller(){
+showPage(`
+<h3>🔪Du hast Thriller gewählt🔪</h3>
+<h2>Die Serie für dich ist Greys anatomy! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_fantasy(){
+showPage(`
+<h3>🧝‍♂️Du hast Fantasy gewählt🧝‍♂️!</h3>
+<button onclick="draama_politik1()">💼Politik💼</button>
+<button onclick="draama_superpower()">🦸‍♂️Übernatürliches🦸‍♂️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_politik1(){
+showPage(`
+<h3>💼Du hast Politik gewählt💼</h3>
+<h2>Die Serie für dich ist Game of thrones! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_superpower(){
+showPage(`
+<h3>🦸‍♂️Du hast übernatürlich gewählt🦸‍♂️</h3>
+<h2>Die Serie für dich ist supernatural! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_sci_fi(){
+showPage(`
+<h3>🪐Du hast Sci-Fi Serie gewählt🪐!</h3>
+<button onclick="draama_mystery()">🔮Mystery🔮</button>
+<button onclick="draama_emotions()">😭Emotionen😭</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_emotions(){
+showPage(`
+<h3>😭Du hast Emotionen gewählt😭!</h3>
+<button onclick="draama_pys3()">🔮psychologisch🔮</button>
+<button onclick="draama_crime()">🔪crime🔪</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_pys3(){
+showPage(`
+<h3>🔮Du hast psychologisch gewählt🔮</h3>
+<h2>Die Serie für dich ist eurphoria! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_crime(){
+showPage(`
+<h3>🔪Du hast crime gewählt🔪</h3>
+<h2>Die Serie für dich ist the lucifer! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_mystery(){
+showPage(`
+<h3>🔮Du hast Mystery gewählt🔮!</h3>
+<button onclick="draama_politik2()">💼politisch💼</button>
+<button onclick="draama_spiritual()">🔮spiritual🔮</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_politik2(){
+showPage(`
+<h3>💼Du hast politisch gewählt💼</h3>
+<h2>Die Serie für dich ist yellowstone! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_spiritual(){
+showPage(`
+<h3>🔮Du hast spiritual gewählt🔮!</h3>
+<button onclick="draama_abenteuer()">🏹Abenteuer🏹</button>
+<button onclick="draama_religion()">✝️Religion✝️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_abenteuer(){
+showPage(`
+<h3>🏹Du hast Abenteuer gewählt🏹</h3>
+<h2>Die Serie für dich ist Doctor who! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function draama_religion(){
+showPage(`
+<h3>✝️Du hast Religion gewählt✝️</h3>
+<h2>Die Serie für dich ist messiah! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function familienserie(){
+showPage(`
+<h3>🏠Du hast Familien Serie gewählt🏠!</h3>
+<button onclick="fam_humans()">🧑Menschen🧑</button>
+<button onclick="fam_animals()">🦋Tiere🦋</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_humans(){
+showPage(`
+<h3>🧑Du hast Menschen gewählt🧑!</h3>
+<button onclick="fam_realtiy()">🎧Realität🎧</button>
+<button onclick="fam_superheros()">🦸Superhelden🦸</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_animals(){
+showPage(`
+<h3>🦋Du hast Tiere gewählt🦋</h3>
+<h2>Die Serie für dich ist Peppa Pig! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_superheros(){
+showPage(`
+<h3>🦸Du hast Superhelden gewählt🦸</h3>
+<h2>Die Serie für dich ist Miraculous! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function fam_realtiy(){
+showPage(`
+<h3>🎧Du hast Realität gewählt🎧</h3>
+<h2>Die Serie für dich ist Barbie! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifiserie(){
+showPage(`
+<h3>🪐Du hast Sci-Fi Serie gewählt🪐!</h3>
+<button onclick="scifi_story3()">📖Story📖</button>
+<button onclick="scifi_action3()">💥action💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_story3(){
+showPage(`
+<h3>📖Du hast Story gewählt📖!</h3>
+<button onclick="scifi_tech()">🖥️Technologie🖥️</button>
+<button onclick="scifi_survival()">⛺️Survival⛺️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_tech(){
+showPage(`
+<h3>🖥️Du hast Technologie gewählt🖥️</h3>
+<h2>Die Serie für dich ist black mirror! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_survival(){
+showPage(`
+<h3>⛺️Du hast Survival gewählt⛺️</h3>
+<h2>Die Serie für dich ist the rain! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_action3(){
+showPage(`
+<h3>💥Du hast action gewählt💥!</h3>
+<button onclick="scifi_war1()">💥Krieg💥</button>
+<button onclick="scifi_spy()">🕵️‍♀️Spione🕵️‍♀️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_war1(){
+showPage(`
+<h3>💥Du hast Krieg gewählt💥</h3>
+<h2>Die Serie für dich ist clone wars! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function scifi_spy(){
+showPage(`
+<h3>🕵️‍♀️Du hast Spione gewählt🕵️‍♀️</h3>
+<h2>Die Serie für dich ist andor! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horrorserie(){
+showPage(`
+<h3>🔪Du hast Horror Serie gewählt🔪!</h3>
+<button onclick="horror_animation2()">🎨Animation🎨</button>
+<button onclick="horror_real_life2()">🎭real life🎭</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_animation2(){
+showPage(`
+<h3>🎨Du hast Animation gewählt🎨!</h3>
+<button onclick="horror_Survival()">⛺️Survival⛺️</button>
+<button onclick="horror_escape()">🔐escape🔐</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_real_life2(){
+showPage(`
+<h3>🎭Du hast real life gewählt🎭</h3>
+<h2>Die Serie für dich ist stranger things! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_Survival(){
+showPage(`
+<h3>⛺️Du hast Survival gewählt⛺️</h3>
+<h2>Die Serie für dich ist The promised neverland! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function horror_escape(){
+showPage(`
+<h3>🔐Du hast escape gewählt🔐</h3>
+<h2>Die Serie für dich ist tadc! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function Dokumentationserie(){
+showPage(`
+<h3>🎥Du hast Dokumentation gewählt🎥!</h3>
+<button	 onclick="doc_nature()">🌱Natur🌱</button>
+<button onclick="doc_formula1()">🏎️Formel 1🏎️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function doc_nature(){
+showPage(`
+<h3>🌱Du hast Natur gewählt🌱</h3>
+<h2>Die Serie für dich ist Planet earth! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function doc_formula1(){
+showPage(`
+<h3>🏎️Du hast Formel 1 gewählt🏎️</h3>
+<h2>Die Serie für dich ist Drive to surrive! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crimeserie(){
+showPage(`
+<h3>🔎Du hast Crime Serie gewählt🔎!</h3>
+<button onclick="crime_detective()">🕵️‍♂️Detektive🕵️‍♂️</button>
+<button onclick="crime_crime()">⚠️Verbrechen⚠️</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crime_detective(){
+showPage(`
+<h3>🕵️‍♂️Du hast Detektive gewählt🕵️‍♂️!</h3>
+<button onclick="crime_rätsel()">🧐Rätsel🧐</button>
+<button onclick="crime_dark()">🖤Düster🖤</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crime_rätsel(){
+showPage(`
+<h3>🧐Du hast Rätsel gewählt🧐</h3>
+<h2>Die Serie für dich ist High potenial! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crime_dark(){
+showPage(`
+<h3>🖤Du hast Düster gewählt🖤</h3>
+<h2>Die Serie für dich ist mr.mercedes! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crime_crime(){
+showPage(`
+<h3>⚠️Du hast Verbrechen gewählt⚠️!</h3>
+<button onclick="crime_charakters()">🙋Fokus auf Charaktere🙋</button>
+<button onclick="crime_action2()">💥Action💥</button>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crime_charakters(){
+showPage(`
+<h3>🙋Du hast Fokus auf Charaktere gewählt🙋</h3>
+<h2>Die Serie für dich ist peaky blinders! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function crime_action2(){
+showPage(`
+<h3>💥Du hast Action gewählt💥</h3>
+<h2>Die Serie für dich ist haus des geldes! [Infos will be added later]</h2>
+<button onclick="back()">⏪️</button>
+`)
+}
+
+function back(){
+history.pop();
+let last = history[history.length - 1];
+
+if (!last) {
+location.reload();
+} else {
+document.body.innerHTML = last;
+}
+}
+
+</script>
+
+</body>
+
+</html>
