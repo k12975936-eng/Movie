@@ -1,1658 +1,513 @@
 <!DOCTYPE html>
-
-<html>
-
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-
-<title>Filme und Serien Entscheidung</title>
-
-<style>
-
-h1 {
-font-size: 34px;
-color: #8A5634;
-}
-
-h2{
-font-size: 28px;
-color: #8A5634;
-}
-
-h3{
-font-size: 25px;
-color: #8A5634;
-}
-
-body {
-font-size: 20px;
-text-align: center;
-background-color: #8EAE84;
-}
-
-button {
-background-color: #D6D39F;
-color: #8A5634;
-border: 1px solid #A27B47;
-padding: 18px 25px;
-margin: 8px;
-border-radius: 12px;
-font-size: 18px;
-}
-
-</style>
-
+<link href="https://fonts.cdnfonts.com/css/grathering" rel="stylesheet">                
+<link href="https://fonts.cdnfonts.com/css/vina-sans" rel="stylesheet">
+<link href="https://fonts.cdnfonts.com/css/varuna" rel="stylesheet">                    
+<link rel="stylesheet" href="style.css"> 
+<script src="script.js" defer></script> 
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
 </head>
-
 <body>
-
-<h1>Willkommen!</h1>
-<h2>🎬Was möchtest du schauen?🎬</h2>
-<button onclick="film()">Film</button>
-<button onclick="serie()">Serie</button>
-<button onclick="back()">⏪️</button>
-
-<script>
-
-let history = []; 
-function showPage(html){
-history.push(html);
-document.body.innerHTML=html;
-}
-
-function filmSeite(titel, vollerTitel, jahr, laufzeit, fsk, genre, beschreibung, musik, regie, hauptrollen, weg, dvd){
-    showPage(`
-    
-    <h1>${titel}</h1>
-
-    <h4>${vollerTitel}</h4>
-
-    <p>${jahr} • ${laufzeit} • FSK ${fsk}</p>
-
-    <h3>Genre</h3>
-    <p>${genre}</p>
-
-    <h3>Beschreibung</h3>
-    <p>${beschreibung}</p>
-
-    <h3>Musik</h3>
-    <p>${musik}</p>
-
-    <h3>Regie</h3>
-    <p>${regie}</p>
-
-    <h3>Hauptrollen</h3>
-    <p>${hauptrollen}</p>
-
-    <h3>Dein Weg zum Film</h3>
-    <p>${weg}</p>
-
-    <h3>DVD</h3>
-    <p>${dvd}</p>
-
-    <br>
-
-    <button onclick="back()">⏪️</button>
-    `)
-}
-
-function film(){
-showPage(`
-<h3>Du hast Film gewählt!</h3>
-<h2>Welche Art von Film?</h2>
-<button onclick="action()">💥Action💥</button>
-<button onclick="comedy()">😂Comedy😂</button>
-<button onclick="romantisch()">💕Romantisch💕</button>
-<button onclick="drama()">😭Drama😭</button>
-<button onclick="familienfilm()">🏠Familienfilm🏠</button>
-<button onclick="scifi()">🪐Sci-Fi🪐</button>
-<button onclick="fantasy()">🐉Fantasy🐉</button>
-<button onclick="horror()">🔪Horror🔪</button>
-<button onclick="Dokumentation()">🎥Dokumentation🎥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function serie(){
-showPage(`
-<h3>Du hast Serie gewählt!</h3>
-<h2>Welche Art von Serie?</h2>
-<button onclick="actionserie()">💥Action Serie💥</button>
-<button onclick="comedyserie()">😂Comedy Serie😂</button>
-<button onclick="romantischeserie()">💕Romantische Serie💕</button>
-<button onclick="dramaserie()">😭Drama Serie😭</button>
-<button onclick="familienserie()">🏠Familienserie🏠</button>
-<button onclick="scifiserie()">🪐Sci-Fi Serie🪐</button>
-<button onclick="horrorserie()">🔪Horror Serie🔪</button>
-<button onclick="Dokumentationserie()">🎥Dokumentation🎥</button>
-<button onclick="crimeserie()">🔎Crime Serie🔎</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action(){
-showPage(`
-<h3>💥Du hast Action gewählt!💥</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_schnell()">⚡️kampfreiche Action⚡️</button>
-<button onclick="action_story()">📖Action mit Story📖</button>
-<button onclick="action_mischung()">🔀Eine Mischung🔀</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_mischung(){
-showPage(`
-<h3>🔀Du hast eine Mischung gewählt🔀</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_mehrstory()">📖mehr Story als Action📖</button>
-<button onclick="action_mehraction()">💥mehr Action als Story💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_mehrstory(){
-showPage(`
-<h3>📖Du hast mehr Story gewählt📖</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_superheld()">🦸Ein Superhelden Film🦸</button>
-<button onclick="action_abenteuer()">🏺Ein Abenteuer Film🏺</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_abenteuer(){
-    filmSeite(
-        "Indiana Jones",
-        "Jäger des verlorenen Schatzes",
-        "1981",
-        "1h 55min",
-        "12",
-        "🏺 Abenteuer • 💥 Action • 🕵️ Mystery",
-        "Indiana Jones erhält Besuch von zwei Vertretern des amerikanischen Geheimdienstes, die mit einem geheimen wie unglaublichen Auftrag an ihn herantreten: Dr. Jones soll für die Regierung die sagenhafte und verschollene Bundeslade so schnell wie möglich sicherstellen, da auch die Nationalsozialisten an ihr Interesse bekunden. Man sagt, dass die Armee, welche die Lade vor sich hertrage, unbesiegbar sei.",
-        "John Williams",
-        "Steven Spielberg",
-        "Harrison Ford • Karen Allen • Paul Freeman • Alfred Molina",
-        "Film → Action → Action mit Story → mehr Story → Abenteuer",
-        "❓ Noch nicht eingetragen"
-)
-}
-
-function action_superheld(){
-showPage(`
-<h3>🦸Du hast Superhelden Film gewählt🦸</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_grup()">🦸Eine Superheldengruppe🦸</button>
-<button onclick="action_solo()">🦸Ein einzelner Superheld🦸</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_grup(){
-filmSeite(
-        "Marvel’s The Avengers",
-        "",
-        "2012",
-        "2h 23min",
-        "12",
-        "🏺 Abenteuer • 💥 Action • 🦸‍♂️ Superhelden",
-        "Loki, der Halbbruder des Donnergottes Thor, will die Erde unterjochen. Um der Menschheit diese Zukunft zu ersparen, ruft Nick Fury, Chef der geheimen Regierungsbehörde und Friedensorganisation S.H.I.E.L.D., die größten Helden der Welt zusammen. Captain America wird aus seinem jahrzehntelangen Schlaf geweckt und schließlich greift Fury zudem auf die Dienste des egozentrischen Tony Stark, aka Iron Man, zurück. Auch der Wissenschaftler Dr. Bruce Banner wird ins Team gelockt.",
-        "Alan Silvestri",
-        "Joss Whedon",
-        "Robert Downey Jr. • Chris Hemsworth • Chris Evans • Mark Ruffalo • Scarlett Johansson • Jeremy Renner • Tom Hiddleston",
-        "Film → Action → Action mit Story → mehr Story → Superhelden → eine Gruppe",
-        "Ja✅"
-)
-}
-
-function action_solo(){
-filmSeite(
-        "Spider-Man",
-        "Spider-Man: Homecoming",
-        "2017",
-        "2h 13min",
-        "12",
-        "😂 Komödie • 💥 Action • 🦸‍♂️ Superhelden",
-        "Der Teenager Peter Parker alias Spider-Man kehrt nach New York City zurück, um bei seiner Tante zu wohnen. Sein Mentor Tony Stark nimmt ihn unter seine Fittiche, um ihm dabei zu helfen, mit seiner neuen Identität klarzukommen. Peter muss einem geregelten Alltag nachgehen, lässt sich aber allzu leicht durch den Gedanken an seine Fähigkeiten ablenken. Als Bösewicht Vulture für Unruhe in der Stadt sorgt, zwingt das Peter zum Handeln.",
-        "Michael Giacchino",
-        "Joss Whedon",
-        "Tom Holland • Zendaya • Jacob Batalon",
-        "Film → Action → Action mit Story → mehr Story → Superhelden → einzelner Superheld",
-        "Nein❌"
-)
-}
-
-function action_mehraction(){
-showPage(`
-<h3>💥Du hast mehr Action gewählt💥</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_spy()">🕶️Spion Film🕶️</button>
-<button onclick="action_sport()">🏎️Sport Film🏎️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_sport(){
-filmSeite(
-        "F1 - The Movie",
-        "",
-        "2025",
-        "2h 36min",
-        "12",
-        "🥳 Abenteuer • 💥 Action • 🏎️ Sportfilm",
-        "In den 1990er-Jahren war Sonny Hayes der vielversprechendste Fahrer der Formel 1, bis ein Unfall auf der Rennstrecke fast seine Karriere beendete. Dreißig Jahre später überredet der Besitzer eines angeschlagenen Formel-1-Teams den von Brad Pitt gespielten Sonny zur Rückkehr. Bald fährt Sonny an der Seite eines jungen Rennfahrers des Teams und muss lernen, dass er seinen Weg zum Erfolg nicht allein gehen kann.",
-        "Hans Zimmer",
-        "Joseph Kosinski",
-        "Brad Pitt • Damson Idris • Kerry Condon",
-        "Film → Action → Action mit Story → mehr Action → Sportfilm",
-        "Ja✅"
-)
-}
-
-function action_spy(){
-showPage(`
-<h3>🕶️Du hast Spion Film gewählt🕶️</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_kampf()">⚔️Fokus auf Kämpfe⚔️</button>
-<button onclick="action_classic()">🕶️Klassischer Spy Film🕶️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_kampf(){
-filmSeite(
-        "Mission: Impossible",
-        "",
-        "1996",
-        "1h 50min",
-        "12",
-        "🕵️ Agentenfilm • 💥 Action • 😭 Drama",
-        "Die Agenten Jim Phelps und Ethan Hunt erhalten den Auftrag, einen Verräter aus den eigenen Reihen der CIA zu überführen. Sie müssen verhindern, dass er eine Liste mit allen Namen der aktiven US-Spione aus Prag stiehlt. Die Mission gerät außer Kontrolle und alle Agenten außer Ethan kommen ums Leben. Weil Ethan daraufhin selbst unter Verdacht gerät, ein Maulwurf zu sein, muss er den wahren Verräter auf eigene Faust finden. Eine Hetzjagd beginnt.",
-        "Danny Elfman",
-        "Brian De Palma",
-        "Tom Cruise • Ving Rhames • Emmanuelle Béart",
-        "Film → Action → Action mit Story → mehr Action → Sportfilm",
-        "Noch nicht sicher"
-)
-}
-
-function action_classic(){
-showPage(`
-<h3>🕶️Du hast Klassischer Spy Film gewählt🕶️</h3>
-<h2>Der Film für dich ist James Bond! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_kaempfe(){
-showPage(`
-<h3>⚔️Du hast Filme mit Kämpfen gewählt⚔️</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_1v1()">🔫1v1 Kämpfe🔫</button>
-<button onclick="action_bigfight()">💣Große Kämpfe💣</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_1v1(){
-showPage(`
-<h3>🔫Du hast 1v1 Kämpfe gewählt🔫</h3>
-<h2>Der Film für dich ist John Wick! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_bigfight(){
-showPage(`
-<h3>💣Du hast große Kämpfe gewählt💣</h3>
-<h2>Der Film für dich ist Transformers! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_survival(){
-showPage(`
-<h3>🦖Du hast Survival Filme gewählt🦖</h3>
-<h2>Der Film für dich ist Jurassic Park! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_schnell(){
-showPage(`
-<h3>⚡️Du hast kampfreiche Action gewählt⚡️</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_kaempfe()">⚔️Kämpfe⚔️</button>
-<button onclick="action_survival()">🦖Survival🦖</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_story(){
-showPage(`
-<h3>📖Du hast Action mit Story gewählt📖</h3>
-<button onclick="action_charakter()">🎭Fokus auf Charaktere🎭</button>
-<button onclick="action_mind()">🧠taktische Filme🧠</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_charakter(){
-showPage(`
-<h3>🎭Du hast Fokus auf Charaktere gewählt🎭</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_reise()">⚔️Persönliche Entwicklung⚔️</button>
-<button onclick="action_mystery()">🧠Mystery🧠</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_reise(){
-showPage(`
-<h3>⚔️Du hast Persönliche Entwicklung gewählt⚔️</h3>
-<h2>Der Film für dich ist gladiator! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_mystery(){
-showPage(`
-<h3>🧠Du hast Mystery gewählt🧠</h3>
-<h2>Der Film für dich ist sherlock holmes! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_mind(){
-showPage(`
-<h3>🧠Du hast taktische Filme gewählt🧠</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_philosophie()">🔮Film mit Philosophie🔮</button>
-<button onclick="action_crime()">🔪Crime🔪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_crime(){
-showPage(`
-<h3>🔪Du hast Crime gewählt🔪</h3>
-<h2>Der Film für dich ist sicario! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_philosophie(){
-showPage(`
-<h3>🔮Du hast Filme mit Philosophie gewählt🔮</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="action_mind_scifi()">🪐Sci-Fi🪐</button>
-<button onclick="action_mind_crime()">🔪Crime🔪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_mind_crime(){
-showPage(`
-<h3>🔪Du hast Crime gewählt🔪</h3>
-<h2>Der Film für dich ist the dark knight! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_mind_scifi(){
-showPage(`
-<h3>🪐Du hast Sci-Fi gewählt🪐</h3>
-<h2>Der Film für dich ist the Matrix!</h2>
-<button onclick="back()">⏪️</button>
-<div style="text-align:center">
-<img src="https://i.postimg.cc/YC8gGQ2W/IMG-2653.png">
+<div id="everything_html"> 
+    <div class="seach-container">
+        <div class="row">
+            <input type="search" id="suche" placeholder="Film oder Serie suchen..." autocomplete="off">
+            <button id="buttonSearch" onclick="filmSuchen()"><svg xmlns="http://www.w3.org/2000/svg" height="24px" viewBox="0 -960 960 960" width="24px" fill="#8A5634"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></svg></button>
+        </div>
+        <div class="result_box">
+             
+        </div>
+     </div>
+    <h1 id="h1">Willkommen!</h1>
+    <h2>Was möchtest du machen?</h2>
+    <button onclick="archive()">DVD-Sammlung</button>
+    <button onclick="welcome()">Chooser</button>
+    <button onclick="random_movie()">Überrasche mich</button>
 </div>
-`)
-}
 
-function comedy(){
-showPage(`
-<h3>😂Du hast Comedy gewählt!😂</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="comedy_chaos()">💥Comedy mit Chaos💥</button>
-<button onclick="comedy_story()">📖Comedy mit Story📖</button>
-<button onclick="comedy_mischung()">🔀Eine Mischung🔀</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_chaos(){
-showPage(`
-<h3>💥Du hast Comedy mit Chaos gewählt💥</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="comedy_chaos_action()">⚔️mehr Action⚔️</button>
-<button onclick="comedy_chaos_chaos()">💥mehr Chaos💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_chaos_action(){
-showPage(`
-<h3>⚔️Du hast mehr Action gewählt⚔️</h3>
-<h2>Der Film für dich ist das gibt ärger! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_chaos_chaos(){
-showPage(`
-<h3>💥Du hast mehr Chaos gewählt💥</h3>
-<h2>Der Film für dich ist Hangover! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-
-function comedy_story(){
-showPage(`
-<h3>📖Du hast Comedy mit Story gewählt📖</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="comedy_drama()">😭Drama😭</button>
-<button onclick="comedy_fam()">🏠Familienfilm🏠</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_fam(){
-showPage(`
-<h3>🏠Du hast Familienfilm gewählt🏠</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="comedy_happy()">😆Happy😆</button>
-<button onclick="comedy_sad()">😭Sad😭</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_happy(){
-showPage(`
-<h3>😆Du hast Happy gewählt😆</h3>
-<h2>Der Film für dich ist the the parent trap! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_sad(){
-showPage(`
-<h3>😭Du hast Sad gewählt😭</h3>
-<h2>Der Film für dich ist barbie! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_drama(){
-showPage(`
-<h3>😭Du hast Drama gewählt😭</h3>
-<h2>Der Film für dich ist the devil wears prada! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_mischung(){
-showPage(`
-<h3>🔀Du hast eine Mischung gewählt🔀</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="comedy_mehrstory()">📖mehr Story als Action📖</button>
-<button onclick="comedy_mehraction()">💥mehr Action als Story💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_mehrstory(){
-showPage(`
-<h3>📖Du hast mehr Story gewählt📖</h3>
-<h2>Der Film für dich ist the grand budapest hotel! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedy_mehraction(){
-showPage(`
-<h3>💥Du hast mehr Action gewählt💥</h3>
-<h2>Der Film für dich ist Ghostbusters! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-
-function romantisch(){
-showPage(`
-<h3>💕Du hast Romantisch gewählt💕!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="romance_tragisch()">😭traurigen Film😭</button>
-<button onclick="romance_süß()">💗süßen Film💗</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romance_tragisch(){
-showPage(`
-<h3>😭Du hast traurigen Film gewählt😭!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="romance_epic()">💔epischer Film💔</button>
-<button onclick="romance_real()">🌅realistischer Film🌅</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romance_epic(){
-showPage(`
-<h3>💔Du hast einen epischen Film gewählt💔</h3>
-<h2>Der Film für dich ist Titanic! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romance_real(){
-showPage(`
-<h3>🌅Du hast einen realistischen Film gewählt🌅</h3>
-<h2>Der Film für dich ist before the sunset! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romance_süß(){
-showPage(`
-<h3>💗Du hast süßen Film gewählt💗!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="romance_teen()">💖Teenager Romance💖</button>
-<button onclick="romance_music()">🎧Musical🎧</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romance_teen(){
-showPage(`
-<h3>💖Du hast Teenager Romance gewählt💖</h3>
-<h2>Der Film für dich ist To all the boys i've loved before! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romance_music(){
-showPage(`
-<h3>🎧Du hast Musical gewählt🎧</h3>
-<h2>Der Film für dich ist lalaland! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function drama(){
-showPage(`
-<h3>😭Du hast Drama gewählt😭!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="drama_thriller()">🖤Thriller🖤</button>
-<button onclick="drama_romance()">💕romantisch💕</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function drama_thriller(){
-showPage(`
-<h3>🖤Du hast Thriller gewählt🖤</h3>
-<h2>Der Film für dich ist September 5! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function drama_romance (){
-showPage(`
-<h3>💕Du hast romantisch gewählt💕</h3>
-<h2>Der Film für dich ist the drama! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function familienfilm(){
-showPage(`
-<h3>🏠Du hast Familienfilm gewählt🏠!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fam_pixar()">🦋Pixar🦋</button>
-<button onclick="fam_dreamworks()">🐼Dreamworks🐼</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_pixar(){
-showPage(`
-<h3>🦋Du hast Pixar gewählt🦋!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fam_cars()">🏎️Autos🏎️</button>
-<button onclick="fam_fantasie()">🐉Fantasie🐉</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_cars (){
-showPage(`
-<h3>🏎️Du hast Autos gewählt🏎️</h3>
-<h2>Der Film für dich ist cars! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_fantasie(){
-showPage(`
-<h3>🐉Du hast Fantasie gewählt🐉</h3>
-<h2>Der Film für dich ist Monster AG! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_dreamworks(){
-showPage(`
-<h3>🐼Du hast Dreamworks gewählt🐼!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fam_comedey()">😂Komödie😂</button>
-<button onclick="fam_abenteuer()">🐉Abenteuer🐉</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_comedey (){
-showPage(`
-<h3>😂Du hast Komödie gewählt😂</h3>
-<h2>Der Film für dich ist Kung Fu Panda! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_abenteuer(){
-showPage(`
-<h3>🐉Du hast Abenteuer gewählt🐉</h3>
-<h2>Der Film für dich ist Httyd! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi(){
-showPage(`
-<h3>🪐Du hast Sci-Fi gewählt🪐!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_world()">🪐neue Welten🪐</button>
-<button onclick="scifi_philosopie()">🔮Philosophie🔮</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_world(){
-showPage(`
-<h3>🪐Du hast neue Welten gewählt🪐!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_epic()">🌌epische Welten🌌</button>
-<button onclick="scifi_ruhig()">✨ruhige Atmosphäre✨</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_epic(){
-showPage(`
-<h3>🌌Du hast epische Welten gewählt🌌!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_politik()">🗣️Politik🗣️</button>
-<button onclick="scifi_abenteuer()">🏺Abenteuer🏺</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_abenteuer(){
-showPage(`
-<h3>🏺Du hast Abenteuer gewählt🏺!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_story()">📖Story📖</button>
-<button onclick="scifi_visuals()">🌅Visuals🌅</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_story(){
-showPage(`
-<h3>📖Du hast Story gewählt📖</h3>
-<h2>Der Film für dich ist Star Wars! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_visuals(){
-showPage(`
-<h3>🌅Du hast Visuals gewählt🌅</h3>
-<h2>Der Film für dich ist Avatar! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_politik(){
-showPage(`
-<h3>🗣️Du hast Politik gewählt🗣️</h3>
-<h2>Der Film für dich ist Dune! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-	
-function scifi_ruhig(){
-showPage(`
-<h3>✨Du hast ruhige Atmosphäre gewählt✨!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_warm()">❤️‍🩹Nostalgie❤️‍🩹</button>
-<button onclick="scifi_action()">💥Action💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_warm(){
-showPage(`
-<h3>❤️‍🩹Du hast Nostalgie gewählt❤️‍🩹</h3>
-<h2>Der Film für dich ist ET! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_action(){
-showPage(`
-<h3>💥Du hast Action gewählt💥</h3>
-<h2>Der Film für dich ist Oblivion! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_philosopie(){
-showPage(`
-<h3>🔮Du hast Philosophie gewählt🔮!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_science()">🧪Wissenschaft🧪</button>
-<button onclick="scifi_time()">⏳Zeit|Realität⏳</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_science(){
-showPage(`
-<h3>🧪Du hast Wissenschaft gewählt🧪!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_philosophie2()">🔮philosophisch🔮</button>
-<button onclick="scifi_emotion()">😭emotional😭</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_emotion(){
-showPage(`
-<h3>😭Du hast emotional gewählt😭!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_Emotionen()">💔traurigen Film💔</button>
-<button onclick="scifi_Science2()">🧪Wissenschaft🧪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_Emotionen(){
-showPage(`
-<h3>💔Du hast traurigen Film gewählt💔</h3>
-<h2>Der Film für dich ist  Interstaller! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_Science2(){
-showPage(`
-<h3>🧪Du hast Wissenschaft gewählt🧪</h3>
-<h2>Der Film für dich ist Project Hail Mary! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_philosophie2(){
-showPage(`
-<h3>🔮Du hast philosophisch gewählt🔮</h3>
-<h2>Der Film für dich ist Oblivion! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_time(){
-showPage(`
-<h3>⏳Du hast Zeit|Realität gewählt⏳!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="scifi_mind()">🧠taktischen Film🧠</button>
-<button onclick="scifi_chaos()">💥Chaos💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_mind(){
-showPage(`
-<h3>🧠Du hast taktischen Film gewählt🧠</h3>
-<h2>Der Film für dich ist Inception! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_chaos(){
-showPage(`
-<h3>💥Du hast Chaos gewählt💥</h3>
-<h2>Der Film für dich ist Back to the future! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasy(){
-showPage(`
-<h3>🐉Du hast Fantasy gewählt🐉!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fantasie_Abenteuer()">🏺Abenteuer🏺</button>
-<button onclick="fantasie_Welten()">🌅neue Welten🌅</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_Abenteuer(){
-showPage(`
-<h3>🏺Du hast Abenteuer gewählt🏺!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fantasie_Action()">💥Action💥</button>
-<button onclick="fantasie_Vibes()">✨Atmosphäre✨</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_Action(){
-showPage(`
-<h3>💥Du hast Action gewählt💥</h3>
-<h2>Der Film für dich ist fluch der karibik! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_Vibes(){
-showPage(`
-<h3>✨Du hast Atmosphäre gewählt✨</h3>
-<h2>Der Film für dich ist flow! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_Welten(){
-showPage(`
-<h3>🌅Du hast neue Welten gewählt🌅!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fantasie_leicht()">😆leichten Film😆</button>
-<button onclick="fantasie_ernst()">🤔ernsten Film🤔</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_ernst(){
-showPage(`
-<h3>🤔Du hast ernsten Film gewählt🤔!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="fantasie_epic2()">🔮epische Welten🔮</button>
-<button onclick="fantasie_magic()">✨Magie✨</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_epic2(){
-showPage(`
-<h3>🔮Du hast epische Welten gewählt🔮</h3>
-<h2>Der Film für dich ist Herr der ringe! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_magic(){
-showPage(`
-<h3>✨Du hast Magie gewählt✨</h3>
-<h2>Der Film für dich ist harry potter! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fantasie_leicht(){
-showPage(`
-<h3>😆Du hast leichten Film gewählt😆</h3>
-<h2>Der Film für dich ist the hobbit! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror(){
-showPage(`
-<h3>🔪Du hast Horror gewählt🔪!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="horror_monster()">👽Monster👽</button>
-<button onclick="horror_killer()">🔪Serienmörder🔪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_monster(){
-showPage(`
-<h3>👽Du hast Monster gewählt👽</h3>
-<h2>Der Film für dich ist The Thing(1982)! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_killer(){
-showPage(`
-<h3>🔪Du hast Serienmörder gewählt🔪!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="horror_funny()">😂etwas Humor😂</button>
-<button onclick="horror_ernst()">😱ernster Horror😱</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_funny(){
-showPage(`
-<h3>😂Du hast etwas Humor gewählt😂</h3>
-<h2>Der Film für dich ist Scream! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_ernst(){
-showPage(`
-<h3>😱Du hast ernster Horror gewählt😱</h3>
-<h2>Der Film für dich ist Saw! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function Dokumentation(){
-showPage(`
-<h3>🎥Du hast Dokumentation gewählt🎥!</h3>
-<h2>Was willst du lieber?</h2>
-<button onclick="doc_chess()">♟️Schach♟️</button>
-<button onclick="doc_f1()">🏎️Formel 1🏎️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function doc_chess(){
-showPage(`
-<h3>♟️Du hast Schach gewählt♟️</h3>
-<h2>Der Film für dich ist Queen of Chess! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function doc_f1(){
-showPage(`
-<h3>🏎️Du hast Formel 1 gewählt🏎️</h3>
-<h2>Der Film für dich ist The Seat! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function actionserie(){
-showPage(`
-<h3>💥Du hast Action Serie gewählt!💥</h3>
-<button	 onclick="actions_story()">📖Story📖</button>
-<button onclick="action_action()">💥Kämpfe💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function actions_story(){
-showPage(`
-<h3>📖Du hast Story gewählt!📖</h3>
-<button onclick="action_welten()">🌅neue Welten🌅</button>
-<button onclick="action_time()">⏳Zeitreisen⏳</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_welten(){
-showPage(`
-<h3>🌅Du hast neue Welten gewählt🌅</h3>
-<h2>Die Serie für dich ist Arcane! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_time(){
-showPage(`
-<h3>⏳Du hast Zeitreisen gewählt⏳</h3>
-<h2>Die Serie für dich ist Loki! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_action(){
-showPage(`
-<h3>💥Du hast Kämpfe gewählt!💥</h3>
-<button onclick="action_düster()">🖤Düster🖤</button>
-<button onclick="action_thriller()">🔪Thriller🔪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_düster(){
-showPage(`
-<h3>🖤Du hast düster gewählt🖤</h3>
-<h2>Die Serie für dich ist dare devil! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function action_thriller(){
-showPage(`
-<h3>🔪Du hast Thriller gewählt🔪</h3>
-<h2>Die Serie für dich ist 24! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedyserie(){
-showPage(`
-<h3>😂Du hast Comedy Serie gewählt😂!</h3>
-<button onclick="comedys_alltag()">🎧Alltag🎧</button>
-<button onclick="comedys_action()">💥Action💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedys_alltag(){
-showPage(`
-<h3>🎧Du hast Alltag gewählt🎧!</h3>
-<button onclick="comedys_Familie()">🧑‍🧑‍🧒‍🧒Familie🧑‍🧑‍🧒‍🧒</button>
-<button onclick="comedys_Arbeit()">💼Arbeit💼</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedys_action(){
-showPage(`
-<h3>💥Du hast Action gewählt💥</h3>
-<h2>Die Serie für dich ist B99! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedys_Familie(){
-showPage(`
-<h3>🧑‍🧑‍🧒‍🧒Du hast Familie gewählt🧑‍🧑‍🧒‍🧒</h3>
-<h2>Die Serie für dich ist Modern Family! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function comedys_Arbeit(){
-showPage(`
-<h3>💼Du hast Arbeit gewählt💼</h3>
-<h2>Die Serie für dich ist the office! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function romantischeserie(){
-showPage(`
-<h3>💕Du hast Romantische Serie gewählt💕!</h3>
-<button onclick="rom_cute()">💗cute💗</button>
-<button onclick="rom_drama()">😭drama😭</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function rom_cute(){
-showPage(`
-<h3>💗Du hast cute gewählt💗!</h3>
-<button onclick="rom_fantasy()">🧝‍♂️fantasy🧝‍♂️</button>
-<button onclick="rom_history()">🏛️historisch🏛️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function rom_fantasy(){
-showPage(`
-<h3>🧝‍♂️Du hast fantasy gewählt🧝‍♂️</h3>
-<h2>Die Serie für dich ist my demon! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function rom_history(){
-showPage(`
-<h3>🏛️Du hast historisch gewählt🏛️</h3>
-<h2>Die Serie für dich ist bridgerton! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function rom_drama(){
-showPage(`
-<h3>😭Du hast drama gewählt😭!</h3>
-<button onclick="rom_teen()">🎧Teenager🎧</button>
-<button onclick="rom_medi()">🩺medizin🩺</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function rom_teen(){
-showPage(`
-<h3>🎧Du hast Teenager gewählt🎧</h3>
-<h2>Die Serie für dich ist xo kitty! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function rom_medi(){
-showPage(`
-<h3>🩺Du hast medizin gewählt🩺</h3>
-<h2>Die Serie für dich ist in aller freudschaft! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_action2(){
-showPage(`
-<h3>💥Du hast action gewählt💥!</h3>
-<button onclick="scifi_war()">💥Krieg💥</button>
-<button onclick="scifi_spy1()">🕵️‍♀️Spione🕵️‍♀️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_war(){
-showPage(`
-<h3>💥Du hast Krieg gewählt💥</h3>
-<h2>Die Serie für dich ist clone wars! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_spy1(){
-showPage(`
-<h3>🕵️‍♀️Du hast Spione gewählt🕵️‍♀️</h3>
-<h2>Die Serie für dich ist andor! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function dramaserie(){
-showPage(`
-<h3>😭Du hast Drama Serie gewählt😭!</h3>
-<button onclick="draama_plot()">📖Plot📖</button>
-<button onclick="draama_action()">💥Action💥</button>
-<button onclick="draama_sci_fi()">🪐Sci-Fi🪐</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_plot(){
-showPage(`
-<h3>📖Du hast Plot gewählt📖!</h3>
-<button onclick="draama_dark()">🖤Düster🖤</button>
-<button onclick="draama_personen()">🙋Fokus auf Personen🙋</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_dark(){
-showPage(`
-<h3>🖤Du hast Düster gewählt🖤!</h3>
-<button onclick="draama_pys1()">🔮psychologisch🔮</button>
-<button onclick="draama_emotional1()">😭emotional😭</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_pys1(){
-showPage(`
-<h3>🔮Du hast psychologisch gewählt🔮</h3>
-<h2>Die Serie für dich ist Breaking bad! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_emotional1(){
-showPage(`
-<h3>😭Du hast emotional gewählt😭</h3>
-<h2>Die Serie für dich ist The bear! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_personen(){
-showPage(`
-<h3>🙋Du hast Fokus auf Personen gewählt🙋!</h3>
-<button onclick="draama_relationship()">💗Beziehungen💗</button>
-<button onclick="draama_talent()">🎯Genies🎯</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_relationship(){
-showPage(`
-<h3>💗Du hast Beziehungen gewählt💗</h3>
-<h2>Die Serie für dich ist Greys anatomy! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_talent(){
-showPage(`
-<h3>🎯Du hast Genies gewählt🎯!</h3>
-<button onclick="draama_chess()">♟️Schach♟️</button>
-<button onclick="draama_karriere()">💼Karriere💼</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_chess(){
-showPage(`
-<h3>♟️Du hast Schach gewählt♟️</h3>
-<h2>Die Serie für dich ist Queens gambit! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_karriere(){
-showPage(`
-<h3>💼Du hast Karriere gewählt💼</h3>
-<h2>Die Serie für dich ist suits! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
- 
-function draama_action(){
-showPage(`
-<h3>💥Du hast Action Serie gewählt💥!</h3>
-<button onclick="draama_brutal()">🔪Brutal🔪</button>
-<button onclick="draama_konflikt()">💥Konflikte💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_brutal(){
-showPage(`
-<h3>🖤Du hast Düster gewählt🖤!</h3>
-<button onclick="draama_pys2()">🔮psychologisch🔮</button>
-<button onclick="draama_horror1()">🔪Horror🔪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_pys2(){
-showPage(`
-<h3>🔮Du hast psychologisch gewählt🔮</h3>
-<h2>Die Serie für dich ist Squid game! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_horror1(){
-showPage(`
-<h3>🔪Du hast Horror gewählt🔪</h3>
-<h2>Die Serie für dich ist the last of us! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_konflikt(){
-showPage(`
-<h3>💥Du hast Konflikte gewählt💥!</h3>
-<button onclick="draama_thriller()">🔪Thriller🔪</button>
-<button onclick="draama_fantasy()">🧝‍♂️Fantasy🧝‍♂️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_thriller(){
-showPage(`
-<h3>🔪Du hast Thriller gewählt🔪</h3>
-<h2>Die Serie für dich ist Greys anatomy! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_fantasy(){
-showPage(`
-<h3>🧝‍♂️Du hast Fantasy gewählt🧝‍♂️!</h3>
-<button onclick="draama_politik1()">💼Politik💼</button>
-<button onclick="draama_superpower()">🦸‍♂️Übernatürliches🦸‍♂️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_politik1(){
-showPage(`
-<h3>💼Du hast Politik gewählt💼</h3>
-<h2>Die Serie für dich ist Game of thrones! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_superpower(){
-showPage(`
-<h3>🦸‍♂️Du hast übernatürlich gewählt🦸‍♂️</h3>
-<h2>Die Serie für dich ist supernatural! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_sci_fi(){
-showPage(`
-<h3>🪐Du hast Sci-Fi Serie gewählt🪐!</h3>
-<button onclick="draama_mystery()">🔮Mystery🔮</button>
-<button onclick="draama_emotions()">😭Emotionen😭</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_emotions(){
-showPage(`
-<h3>😭Du hast Emotionen gewählt😭!</h3>
-<button onclick="draama_pys3()">🔮psychologisch🔮</button>
-<button onclick="draama_crime()">🔪crime🔪</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_pys3(){
-showPage(`
-<h3>🔮Du hast psychologisch gewählt🔮</h3>
-<h2>Die Serie für dich ist eurphoria! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_crime(){
-showPage(`
-<h3>🔪Du hast crime gewählt🔪</h3>
-<h2>Die Serie für dich ist the lucifer! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_mystery(){
-showPage(`
-<h3>🔮Du hast Mystery gewählt🔮!</h3>
-<button onclick="draama_politik2()">💼politisch💼</button>
-<button onclick="draama_spiritual()">🔮spiritual🔮</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_politik2(){
-showPage(`
-<h3>💼Du hast politisch gewählt💼</h3>
-<h2>Die Serie für dich ist yellowstone! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_spiritual(){
-showPage(`
-<h3>🔮Du hast spiritual gewählt🔮!</h3>
-<button onclick="draama_abenteuer()">🏹Abenteuer🏹</button>
-<button onclick="draama_religion()">✝️Religion✝️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_abenteuer(){
-showPage(`
-<h3>🏹Du hast Abenteuer gewählt🏹</h3>
-<h2>Die Serie für dich ist Doctor who! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function draama_religion(){
-showPage(`
-<h3>✝️Du hast Religion gewählt✝️</h3>
-<h2>Die Serie für dich ist messiah! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function familienserie(){
-showPage(`
-<h3>🏠Du hast Familien Serie gewählt🏠!</h3>
-<button onclick="fam_humans()">🧑Menschen🧑</button>
-<button onclick="fam_animals()">🦋Tiere🦋</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_humans(){
-showPage(`
-<h3>🧑Du hast Menschen gewählt🧑!</h3>
-<button onclick="fam_realtiy()">🎧Realität🎧</button>
-<button onclick="fam_superheros()">🦸Superhelden🦸</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_animals(){
-showPage(`
-<h3>🦋Du hast Tiere gewählt🦋</h3>
-<h2>Die Serie für dich ist Peppa Pig! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_superheros(){
-showPage(`
-<h3>🦸Du hast Superhelden gewählt🦸</h3>
-<h2>Die Serie für dich ist Miraculous! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function fam_realtiy(){
-showPage(`
-<h3>🎧Du hast Realität gewählt🎧</h3>
-<h2>Die Serie für dich ist Barbie! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifiserie(){
-showPage(`
-<h3>🪐Du hast Sci-Fi Serie gewählt🪐!</h3>
-<button onclick="scifi_story3()">📖Story📖</button>
-<button onclick="scifi_action3()">💥action💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_story3(){
-showPage(`
-<h3>📖Du hast Story gewählt📖!</h3>
-<button onclick="scifi_tech()">🖥️Technologie🖥️</button>
-<button onclick="scifi_survival()">⛺️Survival⛺️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_tech(){
-showPage(`
-<h3>🖥️Du hast Technologie gewählt🖥️</h3>
-<h2>Die Serie für dich ist black mirror! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_survival(){
-showPage(`
-<h3>⛺️Du hast Survival gewählt⛺️</h3>
-<h2>Die Serie für dich ist the rain! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_action3(){
-showPage(`
-<h3>💥Du hast action gewählt💥!</h3>
-<button onclick="scifi_war1()">💥Krieg💥</button>
-<button onclick="scifi_spy()">🕵️‍♀️Spione🕵️‍♀️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_war1(){
-showPage(`
-<h3>💥Du hast Krieg gewählt💥</h3>
-<h2>Die Serie für dich ist clone wars! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function scifi_spy(){
-showPage(`
-<h3>🕵️‍♀️Du hast Spione gewählt🕵️‍♀️</h3>
-<h2>Die Serie für dich ist andor! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horrorserie(){
-showPage(`
-<h3>🔪Du hast Horror Serie gewählt🔪!</h3>
-<button onclick="horror_animation2()">🎨Animation🎨</button>
-<button onclick="horror_real_life2()">🎭real life🎭</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_animation2(){
-showPage(`
-<h3>🎨Du hast Animation gewählt🎨!</h3>
-<button onclick="horror_Survival()">⛺️Survival⛺️</button>
-<button onclick="horror_escape()">🔐escape🔐</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_real_life2(){
-showPage(`
-<h3>🎭Du hast real life gewählt🎭</h3>
-<h2>Die Serie für dich ist stranger things! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_Survival(){
-showPage(`
-<h3>⛺️Du hast Survival gewählt⛺️</h3>
-<h2>Die Serie für dich ist The promised neverland! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function horror_escape(){
-showPage(`
-<h3>🔐Du hast escape gewählt🔐</h3>
-<h2>Die Serie für dich ist tadc! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function Dokumentationserie(){
-showPage(`
-<h3>🎥Du hast Dokumentation gewählt🎥!</h3>
-<button	 onclick="doc_nature()">🌱Natur🌱</button>
-<button onclick="doc_formula1()">🏎️Formel 1🏎️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function doc_nature(){
-showPage(`
-<h3>🌱Du hast Natur gewählt🌱</h3>
-<h2>Die Serie für dich ist Planet earth! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function doc_formula1(){
-showPage(`
-<h3>🏎️Du hast Formel 1 gewählt🏎️</h3>
-<h2>Die Serie für dich ist Drive to surrive! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crimeserie(){
-showPage(`
-<h3>🔎Du hast Crime Serie gewählt🔎!</h3>
-<button onclick="crime_detective()">🕵️‍♂️Detektive🕵️‍♂️</button>
-<button onclick="crime_crime()">⚠️Verbrechen⚠️</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crime_detective(){
-showPage(`
-<h3>🕵️‍♂️Du hast Detektive gewählt🕵️‍♂️!</h3>
-<button onclick="crime_rätsel()">🧐Rätsel🧐</button>
-<button onclick="crime_dark()">🖤Düster🖤</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crime_rätsel(){
-showPage(`
-<h3>🧐Du hast Rätsel gewählt🧐</h3>
-<h2>Die Serie für dich ist High potenial! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crime_dark(){
-showPage(`
-<h3>🖤Du hast Düster gewählt🖤</h3>
-<h2>Die Serie für dich ist mr.mercedes! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crime_crime(){
-showPage(`
-<h3>⚠️Du hast Verbrechen gewählt⚠️!</h3>
-<button onclick="crime_charakters()">🙋Fokus auf Charaktere🙋</button>
-<button onclick="crime_action2()">💥Action💥</button>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crime_charakters(){
-showPage(`
-<h3>🙋Du hast Fokus auf Charaktere gewählt🙋</h3>
-<h2>Die Serie für dich ist peaky blinders! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function crime_action2(){
-showPage(`
-<h3>💥Du hast Action gewählt💥</h3>
-<h2>Die Serie für dich ist haus des geldes! [Infos will be added later]</h2>
-<button onclick="back()">⏪️</button>
-`)
-}
-
-function back(){
-history.pop();
-let last = history[history.length - 1];
-
-if (!last) {
-location.reload();
-} else {
-document.body.innerHTML = last;
-}
-}
-
-</script>
+<div id="list">
+  <div class="buttons">
+    <button id="asc">A-Z</button>
+    <button id="des">Z-A</button>
+  </div>
+  <ul id="listArea">
+    
+  </ul>
+</div>
+
+<div id="archive_movies">
+    <div><a href="https://de.wikipedia.org/wiki/Dunkirk_(2017)">Dunkirk</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Drive_(2011)">Drive</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Deadpool_(Film)">Deadpool</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Bram_Stoker%E2%80%99s_Dracula">Bram Stoker’s Dracula</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Django_Unchained">Django Unchained</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/District_9">District 9</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Dark_Knight">The Dark Knight</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Criminal_Squad">Criminal Squad</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Cloud_Atlas_(Film)">Cloud Atlas</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Creator_(2023)">The Creator</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Crazies_%E2%80%93_F%C3%BCrchte_deinen_N%C3%A4chsten">The Crazies – Fürchte deinen Nächsten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Contraband_(Film)">Contraband</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Captain_Phillips">Captain Phillips</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Crazy,_Stupid,_Love.">Crazy, Stupid, Love.</a></div>
+    <div><a href="https://en.wikipedia.org/wiki/To_Catch_a_Killer_(2023_film)">To Catch a Killer</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Civil_War_(2024)">Civil War</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Br%C3%BCgge_sehen%E2%80%A6_und_sterben%3F">Brügge sehen… und sterben?</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Colombiana_(Film)">Colombiana </a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_Bestimmung_%E2%80%93_Divergent">Die Bestimmung – Divergent</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_dunkelste_Stunde">Die dunkelste Stunde</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Battleship_(Film)">Battleship</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Batman_v_Superman:_Dawn_of_Justice">Batman v Superman: Dawn of Justice</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Barbie_(Film)">Barbie</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Dune_(2021)">Dune</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Detroit_(2017)">Detroit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Dark_Knight_Rises">The Dark Knight Rises</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Deepwater_Horizon_(Film)">Deepwater Horizon</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Deadpool_2">Deadpool 2</a></div>
+    <div><a href="https://en.wikipedia.org/wiki/Defiance_(2008_film)">Defiance</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Descendants_%E2%80%93_Familie_und_andere_Angelegenheiten">The Descendants – Familie und andere Angelegenheiten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Elysium_(2013)">Elysium</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Edge_of_Tomorrow">Edge of Tomorrow</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Expendables">The Expendables</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Equalizer_2">The Equalizer 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Eternals_(Film)">Eternals</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Equalizer_3_%E2%80%93_The_Final_Chapter">The Equalizer 3 – The Final Chapter</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Es_(2017)">Es</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Everything_Everywhere_All_at_Once">Everything Everywhere All at Once</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ein_Mann_namens_Otto">Ein Mann namens Otto</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Everest_(2015)">Everest</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Exodus:_G%C3%B6tter_und_K%C3%B6nige">Exodus: Götter und Könige</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ex_Machina_(Film)">Ex Machina</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Fighter_(2010)">The Fighter</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/F1_(Film)">F1</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fast_%26_Furious_7">Fast & Furious 7</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fences_(2016)">Fences</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_Farbe_des_Horizonts">Die Farbe des Horizonts</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Fall_Guy_(2024)">The Fall Guy</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Feinde_%E2%80%93_Hostiles">Feinde – Hostiles</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fast_verheiratet">Fast verheiratet</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Flight_(2012)">Flight</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ghost_in_the_Shell_(2017)">Ghost in the Shell</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gran_Torino">Gran Torino</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gamer_(Film)">Gamer</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gladiator_(Film)">Gladiator</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gravity_(Film)">Gravity</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_Gesetz_der_Ehre">Das Gesetz der Ehre</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Graf_von_Monte_Christo">Der Graf von Monte Christo</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Green_Zone">Green Zone</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/2_Guns">2 Guns</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gemini_Man">Gemini Man</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gladiator_II">Gladiator II</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_glorreichen_Sieben_(2016)">Die glorreichen Sieben</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Grey_%E2%80%93_Unter_W%C3%B6lfen">The Grey – Unter Wölfen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Guardians_of_the_Galaxy">Guardians of the Galaxy</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._2">Guardians of the Galaxy Vol. 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Guardians_of_the_Galaxy_Vol._3">Guardians of the Galaxy Vol. 3</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Greenland_(Film)">Greenland</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_gro%C3%9Fe_Trip_%E2%80%93_Wild">Der große Trip – Wild</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gesetz_der_Stra%C3%9Fe_%E2%80%93_Brooklyn%E2%80%99s_Finest">Gesetz der Straße – Brooklyn’s Finest</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_gibt_%C3%84rger">Das gibt Ärger</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Green_Hornet_(Film)">The Green Hornet</a></div>
+    <div><a href="https://www.google.com/search?gs_ssp=eJzj4tVP1zc0TKs0tMxKKU4yYPTiy8ksS1XIzFMoKEpML00FAJZACf8&q=live+in+prague&oq=live+in+prague&gs_lcrp=EgZjaHJvbWUqBwgBEC4YgAQyCggAEAAY4wIYgAQyBwgBEC4YgAQyCAgCEAAYFhgeMggIAxAAGBYYHjIICAQQABgWGB4yCAgFEAAYFhgeMggIBhAAGBYYHjIICAcQABgWGB4yCAgIEAAYFhgeMggICRAAGBYYHtIBCDE0MTlqMGo3qAIAsAIA&sourceid=chrome&source=chrome.ob&ie=UTF-8">Hans Zimmer: Live in Prague</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Hateful_Eight">The Hateful Eight</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Im_Herzen_der_See">Im Herzen der See</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Halloween_(2018)">Halloween</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Halloween_Kills">Halloween Kills</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Halloween_Ends">Halloween Ends</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Heat_(1995)">Heat</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hidden_Figures_%E2%80%93_Unerkannte_Heldinnen">Hidden Figures – Unerkannte Heldinnen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Horizon_(Film)">Horizon</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hugo_Cabret">Hugo Cabret</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hacksaw_Ridge_%E2%80%93_Die_Entscheidung">Hacksaw Ridge – Die Entscheidung</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hellboy_%E2%80%93_Die_goldene_Armee">Hellboy – Die goldene Armee</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hangover">Hangover</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hell_or_High_Water">Hell or High Water</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hereditary_%E2%80%93_Das_Verm%C3%A4chtnis">Hereditary – Das Vermächtnis</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Highlander_%E2%80%93_Es_kann_nur_einen_geben">Highlander – Es kann nur einen geben</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Dark_Knight">The Dark Knight</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Interstellar">Interstellar</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Es_Kapitel_2">Es Kapitel 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Angel_Has_Fallen">Angel Has Fallen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Alien:_Covenant">Alien; Covenant</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Arrival_(Film)">Arrival</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ausl%C3%B6schung_(Film)">Auslöschung</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Adler_der_neunten_Legion">Der Adler der neunten Legion</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ambulance_(2022)">Ambulance</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Alien:_Romulus">Alien; Romulus</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/American_Assassin">American Assassin</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/American_Sniper">American Sniper</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Armageddon_%E2%80%93_Das_j%C3%BCngste_Gericht">Armageddon – Das jüngste Gericht</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Marvel%E2%80%99s_The_Avengers">Avengers</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_A-Team_%E2%80%93_Der_Film">Das A-Team – Der Film</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Avengers:_Infinity_War">Avengers; Infinity War</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Alita:_Battle_Angel">Alita; Battle Angel</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Anna_%E2%80%93_Der_Film">Anna</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Accountant_(2016)">The Accountant</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Auftrag_Rache">Auftrag Rache</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Alles_eine_Frage_der_Zeit">Alles eine Frage der Zeit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ad_Astra_%E2%80%93_Zu_den_Sternen">Ad Astra – Zu den Sternen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Assassin%E2%80%99s_Creed">Assassin’s Creed</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Argo_(Film)">Argo</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Avengers:_Endgame">Avengers; Endgame</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Belfast_(2021)">Belfast</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_Bourne_Verm%C3%A4chtnis">Das Bourne Vermächtnis</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Baby_Driver_(Film)">Baby Driver</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Bad_Boys_for_Life">Bad Boys for Life</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Big_Short_(Film)">The Big Short</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Blackhat_(Film)">Blackhat</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Book_of_Eli">The Book of Eli</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Boston_(Film)">Boston</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Barry_Seal_%E2%80%93_Only_in_America">Barry Seal – Only in America</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Blood_%26_Sinners">Blood & Sinners</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Big_Fish">Big Fish</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Jason_Bourne_(Film)">Jason Bourne</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Batman_(Film)">The Batman</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Bohemian_Rhapsody_(Film)">Bohemian Rhapsody</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Blade_Runner">Blade Runner</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/From_the_World_of_John_Wick:_Ballerina">From the World of John Wick: Ballerina</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ballon_(Film)">Ballon</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Bullet_Train_(Film)">Bullet Train</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Three_Billboards_Outside_Ebbing,_Missouri">Three Billboards Outside Ebbing, Missouri</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Bad_Boys:_Ride_or_Die">Bad Boys: Ride or Die</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Gangs_of_London">Gangs of London</a></div>
+    <div><a href="https://en.wikipedia.org/wiki/Heat_(1995_film)">Heat</a></div>
+    <div><a href="https://www.google.com/search?q=hans+zimmer+%26+friends%3A+diamond+in+the+desert&sca_esv=d0703942fcd675d0&sxsrf=AKL5yDiCd5zfbgAPX422JOW39vEA0WCKgQ%3A1796305046095&ei=lnARa-6uBaSUxc8P0a3RsQg&biw=520&bih=584&oq=hans+zimmer+%26+friends&gs_lp=Egxnd3Mtd2l6LXNlcnAiFWhhbnMgemltbWVyICYgZnJpZW5kcyoKCAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzIKEAAYRxjWBBiwAzINEAAYgAQYigUYQxiwA0ilB1AAWABwAXgBkAEAmAEAoAEAqgEAuAEByAEAmAIBoAIImAMAiAYBkAYJkgcBMaAHALIHALgHAMIHAzItMcgHBYAIAQ&sclient=gws-wiz-serp">Hans Zimmer & Friends: Diamant in der Wüste </a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Inglourious_Basterds">Inglourious Basterds</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Impossible">The Impossible</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Inception">Inception</a></div>
+    <div><a href="https://www.imdb.com/de/title/tt5609488/">Imagine Dragons: Smoke + Mirrors Live</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Inferno_(2016)">Inferno</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Interstellar">Interstellar</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/John_Rambo_(Film)">John Rambo</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Jane_Got_a_Gun">Jane Got a Gun</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/John_Wick:_Kapitel_2">John Wick: Kapitel 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/John_Carter_%E2%80%93_Zwischen_zwei_Welten">John Carter – Zwischen zwei Welten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Jack_Ryan_(Franchise)">Jack Ryan</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Joker_(Film)">Joker</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/JFK_%E2%80%93_Tatort_Dallas">JFK – Tatort Dallas</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Knives_Out_%E2%80%93_Mord_ist_Familiensache">Knives Out – Mord ist Familiensache</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Kingsman:_The_Secret_Service">Kingsman: The Secret Service</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Killer_Elite">Killer Elite</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/James_Bond_007:_Keine_Zeit_zu_sterben">James Bond 007: Keine Zeit zu sterben</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Knight_and_Day">Knight and Day</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Kong:_Skull_Island">Kong: Skull Island</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Killer%E2%80%99s_Bodyguard">Killer’s Bodyguard</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Kick-Ass_(Film)">Kick-Ass</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Karate_Tiger">Karate Tiger</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_King%E2%80%99s_Speech">The King’s Speech</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Konklave_(Film)">Konklave</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Lucy_(2014)">Lucy</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/La_La_Land_(Film)">La La Land</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Lockout_(Film)">Lockout</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Life_of_Chuck">The Life of Chuck</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Looper_(Film)">Looper</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Life_of_Pi:_Schiffbruch_mit_Tiger">Life of Pi: Schiffbruch mit Tiger</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Last_Duel">The Last Duel</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Last_Night_in_Soho">Last Night in Soho</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Lone_Survivor_(Film)">Lone Survivor</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/London_Has_Fallen">London Has Fallen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Phantom_Protokoll">Mission: Impossible – Phantom Protokoll</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Rogue_Nation">Mission: Impossible – Rogue Nation</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_Fallout">Mission: Impossible – Fallout</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mission:_Impossible_%E2%80%93_The_Final_Reckoning">Mission: Impossible – The Final Reckoning</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mile_22">Mile 22</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Moonfall_(Film)">Moonfall</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mamma_Mia!_Here_We_Go_Again">Mamma Mia! Here We Go Again</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Man_of_Steel_(Film)">Man of Steel</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Machete_(2010)">Machete</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/In_meinem_Himmel">In meinem Himmel</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Medicus_(Film)">Der Medicus</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mortal_Engines:_Krieg_der_St%C3%A4dte">Mortal Engines: Krieg der Städte</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Mauretanier">Der Mauretanier</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Eine_Million_Minuten">Eine Million Minuten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Marsianer_%E2%80%93_Rettet_Mark_Watney">Der Marsianer – Rettet Mark Watney</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mad_Max:_Fury_Road">Mad Max: Fury Road</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Manchester_by_the_Sea">Manchester by the Sea</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Nightmare_Alley_(2021)">Nightmare Alley</a></div>
+    <div><a href="https://www.imdb.com/de/title/tt5994812/">Wildes Neuseeland</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Negotiator">The Negotiator</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/No_Way_Out_%E2%80%93_Gegen_die_Flammen">No Way Out – Gegen die Flammen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Northman">The Northman</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_nackte_Wahrheit_(2009)">Die nackte Wahrheit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Nomadland">Nomadland</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/One_Battle_After_Another">One Battle After Another</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Oblivion_(Film)">Oblivion</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Operation_Walk%C3%BCre_%E2%80%93_Das_Stauffenberg-Attentat">Operation Walküre – Das Stauffenberg-Attentat</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Once_Upon_a_Time_in_Hollywood">Once Upon a Time in Hollywood</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Batman_Begins">Batman Begins</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Avatar:_The_Way_of_Water">Avatar: The Way of Water</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Public_Enemies">Public Enemies</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Predator_(Film)">Predator</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Papillon_(2017)">Papillon</a></div>
+    <div><a href="https://www.imdb.com/de/title/tt5491994/">Eine Erde - viele Welten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Pandorum">Pandorum</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Pacific_Rim">Pacific Rim</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Prisoners_(2013)">Prisoners</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Prometheus_%E2%80%93_Dunkle_Zeichen">Prometheus – Dunkle Zeichen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Planet_der_Affen:_Prevolution">Planet der Affen: Prevolution</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Planet_der_Affen:_Survival">Planet der Affen: Survival</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Passengers_(2016)">Passengers</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Olympus_Has_Fallen_%E2%80%93_Die_Welt_in_Gefahr">Olympus Has Fallen – Die Welt in Gefahr</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Planet_der_Affen:_Revolution">Planet der Affen: Revolution</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Prince_of_Persia:_Der_Sand_der_Zeit">Prince of Persia: Der Sand der Zeit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Point_Break">Point Break</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Parasite_(Film)">Parasite</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/A_Quiet_Place_2">A Quiet Place 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/A_Quiet_Place_(Film)">A Quiet Place</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Raid_2">The Raid 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/R.E.D._%E2%80%93_%C3%84lter,_H%C3%A4rter,_Besser">R.E.D. – Älter, Härter, Besser</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Robin_Hood_(2010)">Robin Hood</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Red_Cliff_(Film)">Red Cliff</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ready_Player_One_(Film)">Ready Player One</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Rocketman">Rocketman</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Raid">The Raid</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Revenant_%E2%80%93_Der_R%C3%BCckkehrer">The Revenant – Der Rückkehrer</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Raum_(Film)">Raum</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ricki_%E2%80%93_Wie_Familie_so_ist">Ricki – Wie Familie so ist</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Rogue_One:_A_Star_Wars_Story">Rogue One: A Star Wars Story</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ein_riskanter_Plan">Ein riskanter Plan</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/San_Andreas_(Film)">San Andreas</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Shutter_Island_(Film)">Shutter Island</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sicario_2">Sicario 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sicario_(2015)">Sicario</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sieben_Minuten_nach_Mitternacht_(Film)">Sieben Minuten nach Mitternacht</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/James_Bond_007:_Spectre">James Bond 007: Spectre</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/A_Star_is_Born_(2018)">A Star is Born</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Trek_Beyond">Star Trek Beyond</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Trek_Into_Darkness">Star Trek Into Darkness</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Super_8_(Film)">Super 8</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/September_5">September 5</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Wars:_Das_Erwachen_der_Macht">Star Wars: Das Erwachen der Macht</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Wars:_Die_letzten_Jedi">Star Wars: Die letzten Jedi</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Strange_Days_(Film)">Strange Days</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Salt_(Film)">Salt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Wars:_Der_Aufstieg_Skywalkers">Star Wars: Der Aufstieg Skywalkers</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sucker_Punch">Sucker Punch</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Snow_White_and_the_Huntsman">Snow White and the Huntsman</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Social_Network">The Social Network</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Spotlight_(Film)">Spotlight</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Safe_House">Safe House</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stirb_langsam_%E2%80%93_Ein_guter_Tag_zum_Sterben">Stirb langsam – Ein guter Tag zum Sterben</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Storm_Hunters">Storm Hunters</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Trek_(2009)">Star Trek</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Snowden_(Film)">Snowden</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Scarface_(1983)">Scarface</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_Schicksal_ist_ein_mieser_Verr%C3%A4ter_(Film)">Das Schicksal ist ein mieser Verräter</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Titanic_(1997)">Titanic</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_Abenteuer_von_Tim_und_Struppi_%E2%80%93_Das_Geheimnis_der_Einhorn">Die Abenteuer von Tim und Struppi – Das Geheimnis der Einhorn</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Tombstone_(1993)">Tombstone</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/They_Want_Me_Dead">They Want Me Dead</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/T%C3%B6dliches_Kommando_%E2%80%93_The_Hurt_Locker">Tödliches Kommando – The Hurt Locker</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Transformers_(Film)">Transformers</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Thor_(Film)">Thor</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Troja_(Film)">Troja</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Transformers_3">Transformers 3</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Tenet_(Film)">Tenet</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Top_Gun:_Maverick">Top Gun: Maverick</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Terminator:_Dark_Fate">Terminator: Dark Fate</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Total_Recall_(2012)">Total Recall</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Terminator:_Die_Erl%C3%B6sung">Terminator: Die Erlösung</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Town_%E2%80%93_Stadt_ohne_Gnade">The Town – Stadt ohne Gnade</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Twisters_(Film)">Twisters</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Tomb_Raider_(Film)">Tomb Raider</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Tourist_(2010)">The Tourist</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Terminator:_Genisys">Terminator: Genisys</a></div>
+    <div><a href="https://www.imdb.com/de/title/tt1198904/">Unsere wunderbare Erde</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_Unfassbaren_%E2%80%93_Now_You_See_Me">Die Unfassbaren – Now You See Me</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_versunkene_Stadt_Z">Die versunkene Stadt Z</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Vice_%E2%80%93_Der_zweite_Mann">Vice – Der zweite Mann</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wunder_(Film)">Wunder</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/World_War_Z_(Film)">World War Z</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Watchmen_%E2%80%93_Die_W%C3%A4chter">Watchmen – Die Wächter</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Warrior_(2011)">Warrior</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wenn_du_stirbst,_zieht_dein_ganzes_Leben_an_dir_vorbei,_sagen_sie">Wenn du stirbst, zieht dein ganzes Leben an dir vorbei, sagen sie</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/World_Invasion:_Battle_Los_Angeles">World Invasion: Battle Los Angeles</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wer_ist_Hanna%3F">Wer ist Hanna?</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Wolf_of_Wall_Street_(2013)">The Wolf of Wall Street</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Im_Westen_nichts_Neues">Im Westen nichts Neues</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/White_House_Down">White House Down</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wind_River_(2017)">Wind River</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Way_Back_%E2%80%93_Der_lange_Weg">The Way Back – Der lange Weg</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/X-Men:_Zukunft_ist_Vergangenheit">X-Men: Zukunft ist Vergangenheit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/X-Men:_Erste_Entscheidung">X-Men: Erste Entscheidung</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/X-Men_Origins:_Wolverine">X-Men Origins: Wolverine</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Zombieland">Zombieland</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Zero_Dark_Thirty">Zero Dark Thirty</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_Zeit,_die_uns_noch_bleibt">Die Zeit, die uns noch bleibt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/96_Hours">96 Hours</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_800">The 800</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/47_Ronin_(2013)">47 Ronin</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/2012_(Film)">2012</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Operation:_12_Strong">Operation: 12 Strong</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/96_Hours_%E2%80%93_Taken_2">96 Hours – Taken 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/1917_(Film)">1917</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/13_Hours:_The_Secret_Soldiers_of_Benghazi">13 Hours: The Secret Soldiers of Benghazi</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/72_Stunden_%E2%80%93_The_Next_Three_Days">72 Stunden – The Next Three Days</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Little_Women_(2019)">Little Women</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Aus_der_Mitte_entspringt_ein_Flu%C3%9F_(Film)">Aus der Mitte entspringt ein Fluß</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Boyhood_(Film)">Boyhood</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Silence_(Film)">Silence</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Legend_of_Tarzan">Legend of Tarzan</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Apocalypse_Now">Apocalypse Now</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/30_%C3%BCber_Nacht">30 über Nacht</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Vielleicht_lieber_morgen_(Film)">Vielleicht lieber morgen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Trainspotting_%E2%80%93_Neue_Helden">Trainspotting – Neue Helden</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Beautiful_Girls">Beautiful Girls</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Beim_Leben_meiner_Schwester_(Film)">Beim Leben meiner Schwester</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stay_(Film)">Stay</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Serenity_%E2%80%93_Flucht_in_neue_Welten">Serenity – Flucht in neue Welten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Radio_Rock_Revolution">Radio Rock Revolution</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Liebe_mich,_wenn_du_dich_traust">Liebe mich, wenn du dich traust</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fandango_(1985)">Fandango</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Fluch_%E2%80%93_The_Grudge">Der Fluch – The Grudge</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Exorzismus_von_Emily_Rose">Der Exorzismus von Emily Rose</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/In_den_Schuhen_meiner_Schwester">In den Schuhen meiner Schwester</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hostage_%E2%80%93_Entf%C3%BChrt">Hostage – Entführt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/25_Stunden">25 Stunden</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Nightwatch_%E2%80%93_Nachtwache">Nightwatch – Nachtwache</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Hamlet_(2009)">Hamlet</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sieben_Leben">Sieben Leben</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Vicky_Cristina_Barcelona">Vicky Cristina Barcelona</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ein_einziger_Augenblick">Ein einziger Augenblick</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_unglaubliche_Hulk_(2008)">Der unglaubliche Hulk</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Pans_Labyrinth">Pans Labyrinth</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Da_Vinci_Code_%E2%80%93_Sakrileg">The Da Vinci Code – Sakrileg</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wer_fr%C3%BCher_stirbt_ist_l%C3%A4nger_tot">Wer früher stirbt ist länger tot</a></div>
+    <div><a href="https://www.amazon.de/Alien-Quadrilogy-DVDs-Sigourney-Weaver/dp/B0007MYT1W">Alien Quadrilogy</a></div>
+    <div><a href="https://www.amazon.de/Stanley-Kubrick-Collection-Blu-ray/dp/B014KD14E8">Stanley Kubrick Collection</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/K%C3%B6nigreich_der_Himmel">Königreich der Himmel</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_letzte_Kaiser">Der letzte Kaiser</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Kill_Bill_%E2%80%93_Volume_1">Kill Bill – Volume 1</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Kill_Bill_%E2%80%93_Volume_2">Kill Bill – Volume 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Pate_(Film)">Der Pate</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_mit_dem_Wolf_tanzt">Der mit dem Wolf tanzt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Herr_der_Ringe:_Die_Gef%C3%A4hrten_(Film)">Der Herr der Ringe: Die Gefährten</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Herr_der_Ringe:_Die_zwei_T%C3%BCrme_(Film)">Der Herr der Ringe: Die zwei Türme</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Herr_der_Ringe:_Die_R%C3%BCckkehr_des_K%C3%B6nigs_(Film)">Der Herr der Ringe: Die Rückkehr des Königs</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Krieg_der_Sterne">Star Wars; Krieg der Sterne</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_Imperium_schl%C3%A4gt_zur%C3%BCck">Star Wars; Das Imperium schlägt zurück</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_R%C3%BCckkehr_der_Jedi-Ritter">Star Wars; Die Rückkehr der Jedi-Ritter</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Hobbit:_Eine_unerwartete_Reise">Der Hobbit: Eine unerwartete Reise</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Herr_der_Ringe:_Die_R%C3%BCckkehr_des_K%C3%B6nigs_(Film)">Der Herr der Ringe: Die Rückkehr des Königs (Film)</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_Hobbit:_Smaugs_Ein%C3%B6de">Der Hobbit: Smaugs Einöde</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wall_Street_(1987)">Wall Street</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stalingrad_(1993)">Stalingrad</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/GoodFellas_%E2%80%93_Drei_Jahrzehnte_in_der_Mafia">GoodFellas – Drei Jahrzehnte in der Mafia</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Green_Card_%E2%80%93_Schein-Ehe_mit_Hindernissen">Green Card – Schein-Ehe mit Hindernissen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Weil_es_Dich_gibt">Weil es Dich gibt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ausnahmezustand_(Film)">Ausnahmezustand</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Glauben_ist_alles!">Glauben ist alles!</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Wars:_Episode_I_%E2%80%93_Die_dunkle_Bedrohung">Star Wars: Episode I – Die dunkle Bedrohung</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Wars:_Episode_II_%E2%80%93_Angriff_der_Klonkrieger">Star Wars: Episode II – Angriff der Klonkrieger</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Star_Wars:_Episode_III_%E2%80%93_Die_Rache_der_Sith">Star Wars: Episode III – Die Rache der Sith</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fluch_der_Karibik">Fluch der Karibik</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Pirates_of_the_Caribbean_%E2%80%93_Fluch_der_Karibik_2">Fluch der Karibik 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Pirates_of_the_Caribbean_%E2%80%93_Am_Ende_der_Welt">Fluch der Karibik 3</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stirb_langsam">Stirb langsam</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stirb_langsam_2">Stirb langsam 2</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stirb_langsam_4.0">Stirb langsam 4.0</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Master_and_Commander_%E2%80%93_Bis_ans_Ende_der_Welt">Master and Commander – Bis ans Ende der Welt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Troja_(Film)">Troja</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fluchtpunkt_(Film)">Fluchtpunkt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_%C3%BCblichen_Verd%C3%A4chtigen">Die üblichen Verdächtigen</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sinn_und_Sinnlichkeit_(2026)">Sinn und Sinnlichkeit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_Punisher_(2004)">The Punisher</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_letzte_Kuss">Der letzte Kuss</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Downsizing_(Film)">Downsizing</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/In_Sachen_Liebe">In Sachen Liebe</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Blade:_Trinity">Blade: Trinity</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Message_in_a_Bottle_%E2%80%93_Der_Beginn_einer_gro%C3%9Fen_Liebe">Message in a Bottle – Der Beginn einer großen Liebe</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Lola_rennt">Lola rennt</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Fantastic_Four_(2015)">Fantastic Four</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_letzte_Mohikaner_(1992)">Der letzte Mohikaner</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Minority_Report">Minority Report</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Die_Erfindung_der_Wahrheit">Die Erfindung der Wahrheit</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Sleepers_(Film)">Sleepers</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Der_bunte_Schleier_(2006)">Der bunte Schleier</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Stolz_und_Vorurteil_(2005)">Stolz und Vorurteil</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Mystic_River_(Film)">Mystic River</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Wo_ist_Fred%3F">Wo ist Fred?</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Im_Feuer_(2004)">Im Feuer</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Das_Bourne_Ultimatum">Das Bourne Ultimatum</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Alexander_(Film)">Alexander</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Tats%C3%A4chlich%E2%80%A6_Liebe">Tatsächlich… Liebe</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/The_New_World">The New World</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Matrix_Reloaded">Matrix Reloaded</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Australia_(Film)">Australia</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Ocean%E2%80%99s_Eleven">Ocean’s Eleven</a></div>
+    <div><a href="https://de.wikipedia.org/wiki/Abyss_(Film)">Abyss</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+    <div><a href="link">name</a></div>
+
+    <button onclick="back_button()">Back</button>
+</div>
+
+<div id="random_result">
+    <h2 id="filmh2">Dein zufälliger Film ist;</h2>
+    <h1 id="random_title"></h1>
+    <a id="wikipedia_link" target="_blank">Mehr Infos</a>
+    <button id="buttonreload">ZURÜCK [strg] + [r]</button>
+</div>
 
 </body>
-
 </html>

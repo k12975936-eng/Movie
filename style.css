@@ -1,0 +1,129 @@
+h1 {
+font-size: 80px;
+color: #8A5634;
+font-family:grathering;
+margin: 30px auto;
+}
+
+#h1{
+    margin-top: 60px;
+}
+
+h2{
+font-size: 40px;
+color: #8A5634;
+font-family:varuna;
+}
+
+h3{
+font-size: 25px;
+color: #8A5634;
+font-family:varuna;
+}
+
+body {
+margin: 0;
+padding: 0;
+font-size: 20px;
+text-align: center;
+background-color: #8EAE84;
+}
+
+button {
+font-family: varuna;
+background-color: #D6D39F;
+color: #8A5634;
+border: 1px solid #A27B47;
+padding: 18px 25px;
+margin: 8px;
+border-radius: 12px;
+font-size: 18px;
+height: 57px;
+}
+
+p{
+    font-family: varuna;
+}
+*{
+    font-family: varuna;
+}
+
+#suche{
+    position:absolute;
+    border-radius: 12px 12px 12px 12px;
+    border: #A27B47 solid 1px;
+    width: 350px;
+    height: 57px;
+    background-color: #D6D39F;
+    font-size: 18px;
+    color: #8A5634;
+    padding: 18px 25px;
+    margin: 0; 
+    top: 10px;
+    right: 10px;
+}
+
+#buttonSearch{
+    position:absolute;
+    right: 0;
+    border-radius: 0 12px 12px 0;
+    margin: 0;
+    top: 10px;
+    right: 10px;
+    border: 1px #8A5634 solid;
+}
+
+input:focus{
+    outline: none;
+}
+
+#seach-container{
+    position: relative;
+    margin: 0;
+}
+
+button:hover{
+    background-color: #8A5634;
+    color: #D6D39F;
+    border: #D6D39F solid 1px;
+}
+
+#buttonSearch:hover{
+    background-color: #D6D39F;
+    border:#8A5634 1px solid;
+    height: 57px;
+}
+
+::selection{
+    background: rgb(214, 211, 159); 
+}
+
+html{
+    scrollbar-color: #D6D39F #8EAE84;
+}
+
+#archive_movies {
+    display: none;
+}
+
+a{
+    color: black;
+    text-decoration: none;
+}
+
+#list{
+    display: none;
+}
+
+#wikipedia_link{
+    display: none;
+}
+
+#filmh2{
+    display: none;
+}
+
+#buttonreload{
+    display: none;
+    margin: auto;
+}
