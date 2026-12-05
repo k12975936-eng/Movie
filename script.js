@@ -8,6 +8,8 @@ function archive(){
         document.getElementById("archive_movies").style.display = 'block';
         document.getElementById("list").style.display = 'block';
         document.getElementById("everything_html").style.display = 'none';
+        document.getElementById("buttonreload").style.display = 'none';
+
 }
 
 function back_button() {
